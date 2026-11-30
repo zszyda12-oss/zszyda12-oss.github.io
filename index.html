@@ -1,438 +1,599 @@
 <!doctype html>
-<html lang="pl"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>MójRoblox</title>
-<style>
-:root{--bg:#f4f5f7;--fg:#16181d;--card:#fff;--ac:#e2231a;--mu:#6b7280;--bd:#d9dce2;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15171c;--fg:#eef0f4;--card:#22252c;--mu:#9aa1ad;--bd:#343841}}
-:root[data-theme="dark"]{--bg:#15171c;--fg:#eef0f4;--card:#22252c;--mu:#9aa1ad;--bd:#343841}
-html,body{height:100%;margin:0}
-body{background:var(--bg);color:var(--fg);font:15px system-ui,-apple-system,Segoe UI,sans-serif}
-[hidden]{display:none!important}
-*{box-sizing:border-box}
-.view{min-height:100%}
-#auth{display:flex;align-items:center;justify-content:center;padding:16px}
-.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:10px}
-#auth .card{width:min(340px,100%)}
-h1{margin:0;color:var(--ac);font-size:28px}
-input,select{background:var(--bg);color:var(--fg);border:1px solid var(--bd);border-radius:8px;padding:9px;font:inherit;min-width:0}
-button{background:var(--ac);color:#fff;border:0;border-radius:8px;padding:9px 14px;font:inherit;font-weight:600;cursor:pointer}
-button.ghost{background:transparent;color:var(--fg);border:1px solid var(--bd)}
-button.on{outline:3px solid var(--fg)}
-a{color:var(--ac);cursor:pointer;font-size:13px}
-#err{color:var(--ac);margin:0;min-height:1em;font-size:13px}
-header{display:flex;gap:10px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--bd);flex-wrap:wrap}
-header b{color:var(--ac);font-size:20px;margin-right:auto}
-main{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;padding:16px}
-.th{height:90px;border-radius:8px;background:linear-gradient(135deg,#7bc96f,#9fd3ff)}
-.row{display:flex;gap:8px;flex-wrap:wrap}
-small,.mu{color:var(--mu)}
-.mu{padding:0 16px 16px;font-size:13px}
-#stage{position:fixed;inset:0}
-#cv{width:100%;height:100%;display:block;touch-action:none}
-.bar{position:absolute;top:calc(env(safe-area-inset-top,0px) + 8px);left:8px;right:8px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.bar input[type=color]{padding:0;width:40px;height:36px}
-.bar span{background:#0008;color:#fff;padding:6px 10px;border-radius:8px;font-size:13px}
-.tip{position:absolute;bottom:calc(env(safe-area-inset-bottom,0px) + 8px);left:8px;background:#0008;color:#fff;padding:6px 10px;border-radius:8px;font-size:12px}
-.chat{position:absolute;right:8px;bottom:calc(env(safe-area-inset-bottom,0px) + 8px);width:min(260px,60vw);display:flex;flex-direction:column;gap:4px}
-#log{max-height:120px;overflow:hidden;font-size:12px;color:#fff;text-shadow:0 1px 2px #000;display:flex;flex-direction:column;justify-content:flex-end}
-.pad{display:none;position:absolute;left:8px;bottom:calc(env(safe-area-inset-bottom,0px) + 44px);grid-template-columns:repeat(3,52px);gap:4px}
-.pad button{height:52px;padding:0;background:#0007;font-size:20px;touch-action:none}
-@media (pointer:coarse){.pad{display:grid}}
-.sw{border:2px solid var(--bd)!important}
-#ov{position:fixed;inset:0;background:#0009;display:flex;align-items:center;justify-content:center;z-index:9;padding:16px}
-#dlg{width:min(340px,100%);max-height:90%;overflow:auto}
-label{display:flex;justify-content:space-between;align-items:center}
-#bh .bt{position:absolute;top:calc(env(safe-area-inset-top,0px) + 8px);left:50%;transform:translateX(-50%);display:flex;gap:8px}
-.bb{display:flex;align-items:center;gap:6px;background:#2b2b2bdd;border:2px solid #cfcfcf;border-radius:6px;padding:3px 8px;color:#fff;font-size:12px;min-width:120px}
-.bb b{color:#ffd93d;font-size:14px}
-.bf{position:relative;flex:1;height:18px;background:#555;border-radius:3px;overflow:hidden}
-.bf i{position:absolute;left:0;top:0;bottom:0;width:0;background:#2bd46b}
-.bf b{position:relative;padding-left:4px;color:#fff}
-.ib{position:absolute;left:8px;top:calc(env(safe-area-inset-top,0px) + 56px);display:flex;gap:6px}
-.ib button{width:40px;height:40px;border-radius:50%;padding:0;background:#0009;font-size:18px}
-.hb{position:absolute;bottom:calc(env(safe-area-inset-bottom,0px) + 44px);left:50%;transform:translateX(-50%);display:flex;gap:6px}
-.sl{width:44px;height:44px;border:2px solid #ffffffcc;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:22px;background:#0003}
-</style></head>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Twist Video</title>
+  <style>
+    :root { --bg:#f1f1f1; --card:#fff; --fg:#171717; --line:#ddd; --muted:#666 }
+    @media(prefers-color-scheme:dark) { :root { --bg:#0f0f0f; --card:#1c1c1c; --fg:#eee; --line:#333; --muted:#aaa } }
+    * { box-sizing: border-box }
+    body { margin: 0; background:var(--bg); color:var(--fg); font:16px Arial,sans-serif }
+    header { position:sticky; top:0; z-index:2; display:flex; gap:14px; align-items:center;
+      padding:12px 5%; background:var(--card); border-bottom:1px solid var(--line) }
+    .logo { font-size:22px; font-weight:bold; color:#d22; white-space:nowrap }
+    input,button,select { font:inherit; padding:10px; border:1px solid #888; border-radius:5px; background:var(--card); color:var(--fg) }
+    input { min-width:0 }
+    button { cursor:pointer }
+    button:hover { opacity:.75 }
+    .search { flex:1 }
+    main { width:min(1000px,92%); margin:24px auto }
+    section,.video { background:var(--card); padding:18px; border-radius:8px; margin-bottom:18px }
+    .row { display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin:6px 0 }
+    .row input { flex:1 }
+    .row label { display:flex; gap:6px; align-items:center }
+    .row label input { flex:none }
+    .video { display:grid; grid-template-columns:minmax(180px,320px) 1fr; gap:16px }
+    video { width:100%; max-height:220px; background:#111; border-radius:6px }
+    .muted { color:var(--muted); font-size:14px }
+    .danger { color:#d33 }
+    #status { margin:12px 0; opacity:.8 }
+    .comments { grid-column:1/-1; border-top:1px solid var(--line); padding-top:10px }
+    .comments p { margin:6px 0; font-size:14px }
+    .x { padding:0 6px; border:0; background:none; color:var(--muted) }
+    .live { display:grid; grid-template-columns:1fr 300px; gap:12px; margin:10px 0 }
+    .live video { max-height:420px }
+    .chat { display:flex; flex-direction:column; height:420px }
+    #chatLog { flex:1; overflow:auto; border:1px solid var(--line); border-radius:5px; padding:8px; margin-bottom:8px; font-size:14px }
+    @media(max-width:600px) {
+      header { flex-wrap:wrap }
+      .search { order:3; flex-basis:100% }
+      .video, .live { grid-template-columns:1fr }
+      .chat { height:260px }
+    }
+  </style>
+</head>
 <body>
-<div id="auth" class="view"><div class="card"><h1>MójRoblox</h1>
-<input id="u" placeholder="Nick" autocomplete="username"><input id="p" type="password" placeholder="Hasło" autocomplete="current-password">
-<button id="go">Zaloguj</button><a id="sw">Nie masz konta? Zarejestruj się</a><p id="err"></p></div></div>
-<div id="home" class="view" hidden>
-<header><b>MójRoblox</b><span id="me"></span><button id="new">+ Studio</button><button id="avb" class="ghost">Avatar</button><button id="frb" class="ghost">Znajomi</button><button id="shb" class="ghost">Sklep</button><button id="out" class="ghost">Wyloguj</button></header>
-<main id="list"></main>
-<p class="mu">Prototyp: konta są zapisane w tej przeglądarce, a serwery łączą karty tej samej przeglądarki. Prawdziwy multiplayer wymaga backendu (np. Supabase).</p></div>
-<div id="stage" hidden><canvas id="cv"></canvas><div id="hud"></div></div>
+<header>
+  <div class="logo">TWIST VIDEO</div>
+  <input id="filter" class="search" placeholder="Szukaj: tytuł, kanał, kategoria…">
+  <span id="who" class="muted">Niezalogowany</span>
+  <button id="guest">Gość</button>
+  <button id="logout" hidden>Wyloguj</button>
+</header>
 
-<div id="ov" hidden><div class="card" id="dlg"></div></div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
-<script>
-const $=s=>document.querySelector(s),T=THREE;
-const SB_URL='https://thyrogcwimjtpurvllng.supabase.co',SB_KEY='sb_publishable_c3ACKaNTuw0ukr5_mT3jkA_BRhCW4jy';
-const SB=SB_KEY&&window.supabase?supabase.createClient(SB_URL,SB_KEY):null,CLOUD=!!SB;
-function mkch(name,onmsg){if(CLOUD){const c=SB.channel(name,{config:{broadcast:{self:false}}});c.on('broadcast',{event:'m'},p=>onmsg(p.payload)).subscribe();return{postMessage:m=>c.send({type:'broadcast',event:'m',payload:m}),close:()=>SB.removeChannel(c)}}
- const b=new BroadcastChannel(name);b.onmessage=e=>onmsg(e.data);return b}
-const mem={};
-const ls={get(k,d){try{const v=localStorage.getItem(k);if(v!==null)return JSON.parse(v)}catch(e){}return k in mem?mem[k]:d},set(k,v){mem[k]=v;try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const BAD=['kurw','chuj','huj','pierdol','jeb','pizd','cipk','kutas','fiut','cwel','debil','dupa','szmat','fuck','shit','bitch','niga','dick','asshole'],LEET={'0':'o','1':'i','3':'e','4':'a','5':'s','7':'t','@':'a','$':'s','!':'i'};
-const norm=s=>String(s).toLowerCase().replace(/ł/g,'l').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[013457@$!]/g,c=>LEET[c]).replace(/[^a-z]/g,'').replace(/(.)\1+/g,'$1');
-const hasBad=s=>{const n=norm(s);return BAD.some(w=>n.includes(w))};
-const clean=s=>{s=String(s);if(!hasBad(s))return s;const o=s.split(/\s+/).map(w=>hasBad(w)?'*'.repeat(Math.min(w.length,8)):w).join(' ');return hasBad(o)?'***':o};
-async function sha(s){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
-let user=null,mode=null,reg=false,AV={},FR=[],BS={honey:0,cap:20,bees:1,spd:0,total:0,tool:0,q:null},lastLv=1,HC=[],HCn=-1,BP=0,BEEG=false,FL=[],BM=[],sv=0;
-async function loadProf(){let m={};if(CLOUD){const{data}=await SB.auth.getUser();m=(data&&data.user&&data.user.user_metadata)||{}}else m=ls.get('rb_prof_'+user,{});AV=m.av||{};FR=Array.isArray(m.fr)?m.fr:[];BS=Object.assign({honey:0,cap:20,bees:1,spd:0,total:0,tool:0,q:null},m.bee||{})}
-async function saveProf(){const m={av:AV,fr:FR,bee:BS};if(CLOUD)await SB.auth.updateUser({data:m});else ls.set('rb_prof_'+user,m)}
-function openAv(){const a={b:AV.b||'#2a7de1',h:AV.h||'#ffd9a0',t:+AV.t||0},hc=['','#e2231a','#f5c518','#222'];
- $('#dlg').innerHTML=`<b>Twój avatar</b><div style="display:flex;flex-direction:column;align-items:center;gap:2px;margin:6px 0"><div id="p1"></div><div id="p2" style="width:40px;height:40px"></div><div id="p3" style="width:56px;height:60px"></div></div><label>Ciało <input type="color" id="ab" value="${a.b}"></label><label>Głowa <input type="color" id="ah" value="${a.h}"></label><select id="at">${['Bez czapki','Czapka','Korona','Cylinder'].map((x,i)=>`<option value="${i}">${x}</option>`).join('')}</select><div class="row"><button id="asv">Zapisz</button><button id="acl" class="ghost">Zamknij</button></div>`;
- const up=()=>{$('#p1').style.cssText='width:44px;height:'+(a.t?10:0)+'px;background:'+hc[a.t];$('#p2').style.background=a.h;$('#p3').style.background=a.b};
- $('#at').value=a.t;up();
- $('#ab').oninput=e=>{a.b=e.target.value;up()};$('#ah').oninput=e=>{a.h=e.target.value;up()};$('#at').onchange=e=>{a.t=+e.target.value;up()};
- $('#acl').onclick=()=>$('#ov').hidden=true;$('#asv').onclick=async()=>{AV=a;await saveProf();$('#ov').hidden=true};$('#ov').hidden=false}
-function openFr(){const r=()=>{$('#dlg').innerHTML=`<b>Znajomi</b><div class="row"><input id="fn" placeholder="Nick znajomego" style="flex:1"><button id="fa">Dodaj</button></div>${FR.length?FR.map(f=>`<div class="row" style="justify-content:space-between"><span>★ ${esc(f)}</span><button class="ghost" data-r="${esc(f)}">Usuń</button></div>`).join(''):'<small>Brak znajomych. W grze ich nicki świecą na złoto.</small>'}<button id="fc" class="ghost">Zamknij</button>`;
-  $('#fc').onclick=()=>$('#ov').hidden=true;
-  $('#fa').onclick=async()=>{const n=$('#fn').value.trim();if(n.length>=3&&n!==user&&!FR.includes(n)){FR.push(n);await saveProf()}r()};
-  $('#dlg').onclick=async e=>{const f=e.target.dataset.r;if(f){FR=FR.filter(x=>x!==f);await saveProf();r()}}};r();$('#ov').hidden=false}
-function show(v){['auth','home','stage'].forEach(i=>$('#'+i).hidden=i!==v)}
-function err(m){$('#err').textContent=m}
+<main>
+  <div id="status">Łączenie z serwisem…</div>
 
-/* ---- konta ---- */
-$('#sw').onclick=()=>{reg=!reg;$('#go').textContent=reg?'Zarejestruj':'Zaloguj';$('#sw').textContent=reg?'Masz konto? Zaloguj się':'Nie masz konta? Zarejestruj się';err('')};
-$('#go').onclick=async()=>{
- const n=$('#u').value.trim(),p=$('#p').value;
- if(n.length<3||p.length<4)return err('Nick min. 3 znaki, hasło min. 4');
- if(reg&&hasBad(n))return err('Nick zawiera niedozwolone słowa');
- if(CLOUD){if(!/^[a-z0-9_]{3,20}$/i.test(n))return err('Nick: 3–20 znaków, litery, cyfry, _');if(p.length<6)return err('Hasło min. 6 znaków');
-  const em=n.toLowerCase()+'@poblox.game',r=reg?await SB.auth.signUp({email:em,password:p,options:{data:{nick:n}}}):await SB.auth.signInWithPassword({email:em,password:p});
-  if(r.error)return err(r.error.message==='Invalid login credentials'?'Zły nick lub hasło':r.error.message);
-  if(!r.data.session)return err('Wyłącz „Confirm email” w Supabase (Authentication → Sign In / Providers → Email)');
-  user=r.data.user.user_metadata.nick||n;return home()}
- const us=ls.get('rb_users',{}),h=await sha(n+':'+p);
- if(reg){if(Object.hasOwn(us,n))return err('Nick zajęty');us[n]=h;ls.set('rb_users',us)}
- else if(!Object.hasOwn(us,n)||us[n]!==h)return err('Zły nick lub hasło');
- user=n;ls.set('rb_session',n);home()};
-$('#out').onclick=()=>{if(CLOUD)SB.auth.signOut();user=null;ls.set('rb_session','');show('auth')};
+  <section id="auth">
+    <h2>Konto</h2>
+    <div class="row">
+      <input id="email" type="email" placeholder="E-mail">
+      <input id="password" type="password" placeholder="Hasło">
+      <button id="signup">Załóż konto</button>
+      <button id="login">Zaloguj</button>
+    </div>
+    <p class="muted">Przy rejestracji może być wymagane potwierdzenie adresu e-mail.</p>
+  </section>
 
-/* ---- gry ---- */
-function demo(){const b=[];for(let x=-5;x<=6;x++)for(let z=-5;z<=6;z++)b.push([x,0,z,(x+z)%2?'#d9d2c0':'#b8c4d6']);
- for(let i=1;i<=5;i++)for(let y=1;y<=i;y++)for(let z=-3;z<=-2;z++)b.push([i-1,y,z,'#e2231a']);
- return{id:'demo',name:'Wyspa startowa',author:'MójRoblox',blocks:b}}
-let gc=[demo()];const games=()=>gc;
-async function loadGames(){let a=ls.get('rb_games',[]);
- if(CLOUD){const{data}=await SB.from('games').select('id,name,author_id,author_name,blocks').order('created_at',{ascending:false});if(data)a=data.map(r=>({id:r.id,name:r.name,author:r.author_name,uid:r.author_id,blocks:r.blocks}))}
- gc=[demo(),crash(),beeGame(),...a]}
-const thumb=g=>{const c=g.blocks[g.blocks.length-1];return 'linear-gradient(135deg,'+(c?c[3]:'#7bc96f')+',#9fd3ff)'};
-async function home(){stop();show('home');$('#me').textContent='👤 '+user;await loadGames();await loadProf();await loadWallet();$('#me').textContent='👤 '+user+' · 💰 '+bal()+' Pobloxów';
- $('#list').innerHTML=games().map(g=>`<div class="card"><div class="th" style="background:${thumb(g)}"></div><b>${esc(clean(g.name))}</b><small>autor: ${esc(clean(g.author))} · bloków: ${g.blocks.length}</small>
- <div class="row"><select id="s${g.id}"><option>1</option><option>2</option><option>3</option></select><button data-p="${g.id}">Graj</button>${g.author===user?`<button class="ghost" data-e="${g.id}">Edytuj</button><button class="ghost" data-d="${g.id}">Usuń</button>`:''}</div></div>`).join('')}
-$('#list').onclick=async e=>{const p=e.target.dataset.p,ed=e.target.dataset.e,dl=e.target.dataset.d;
- if(dl){if(confirm('Usunąć grę?')){if(CLOUD)await SB.from('games').delete().eq('id',dl);else ls.set('rb_games',ls.get('rb_games',[]).filter(g=>g.id!==dl));home()}return}
- if(p){const g=games().find(x=>x.id===p),s=$('#s'+p).value;if(g.car)openLobby(g,s);else startPlay(g,s)}
- if(ed)startStudio(games().find(g=>g.id===ed))};
-$('#new').onclick=()=>startStudio(null);$('#avb').onclick=openAv;$('#frb').onclick=openFr;$('#shb').onclick=openShop;
+  <section id="channel" hidden>
+    <h2>Mój kanał</h2>
+    <div class="row">
+      <input id="channelName" placeholder="Nazwa kanału">
+      <button id="saveChannel">Zapisz nazwę</button>
+    </div>
+  </section>
 
-/* ---- 3D ---- */
-let R,scene,cam,ground,grid,sun,cl,skyTex,MOON,yaw=.8,pitch=.6,dist=18,tgt=new T.Vector3();
-const BG=new T.BoxGeometry(1,1,1),mats={},blocks=new Map(),bg=new T.Group(),keys={};
-const mat=c=>mats[c]||(mats[c]=new T.MeshLambertMaterial({color:c}));
-function put(x,y,z,c){const k=x+','+y+','+z,o=blocks.get(k);if(o){o.mesh.material=mat(c);o.c=c;return}
- const m=new T.Mesh(BG,mat(c));m.position.set(x+.5,y+.5,z+.5);m.castShadow=m.receiveShadow=true;bg.add(m);blocks.set(k,{mesh:m,c,x,y,z})}
-function del(k){const b=blocks.get(k);if(b){bg.remove(b.mesh);blocks.delete(k)}}
-function loadG(g){[...blocks.keys()].forEach(del);g.blocks.forEach(b=>put(b[0],b[1],b[2],b[3]))}
-function rs(){R.setSize(innerWidth,innerHeight);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()}
-function grassTex(){const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d');x.fillStyle='#6fbf63';x.fillRect(0,0,64,64);for(let i=0;i<220;i++){x.fillStyle=i%2?'#5fae55':'#82cf74';x.fillRect(Math.random()*64|0,Math.random()*64|0,2,2)}const t=new T.CanvasTexture(c);t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(100,100);t.magFilter=T.NearestFilter;return t}
-function init3(){if(R)return;
- R=new T.WebGLRenderer({canvas:$('#cv'),antialias:true});R.setPixelRatio(Math.min(devicePixelRatio,2));R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=1.15;scene=new T.Scene();const sk=document.createElement('canvas');sk.width=2;sk.height=256;const sx=sk.getContext('2d'),gr=sx.createLinearGradient(0,0,0,256);gr.addColorStop(0,'#3f86d9');gr.addColorStop(.6,'#9fd3ff');gr.addColorStop(1,'#eaf5ff');sx.fillStyle=gr;sx.fillRect(0,0,2,256);scene.background=skyTex=new T.CanvasTexture(sk);scene.fog=new T.Fog(0xcfe6fa,40,110);
- cam=new T.PerspectiveCamera(60,1,.1,300);scene.add(new T.HemisphereLight(0xffffff,0x667788,.9));
- sun=new T.DirectionalLight(0xfff2d6,.85);sun.position.set(30,50,20);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);const sc=sun.shadow.camera;sc.left=sc.bottom=-40;sc.right=sc.top=40;sc.near=1;sc.far=150;scene.add(sun,sun.target);
- ground=new T.Mesh(new T.PlaneGeometry(400,400),new T.MeshLambertMaterial({map:gtex('gr')}));ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;scene.add(ground);
- grid=new T.GridHelper(60,60,0x000000,0x000000);grid.position.y=.01;grid.material.transparent=true;grid.material.opacity=.15;scene.add(grid);
- scene.add(bg);cl=new T.Group();for(let i=0;i<14;i++){const c=new T.Mesh(new T.BoxGeometry(8+Math.random()*10,2,5+Math.random()*6),new T.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.85,fog:false}));c.position.set(Math.random()*300-150,45+Math.random()*15,Math.random()*300-150);cl.add(c)}scene.add(cl);
- addEventListener('resize',rs);rs();loop()}
-function avatar(n,a){a=a||{};const ok=c=>/^#[0-9a-f]{6}$/i.test(c)?c:null;let h=0;for(const ch of n)h=(h*31+ch.charCodeAt(0))%360;
- const g=new T.Group(),bx=(w,hh,d,c,y)=>{const m=new T.Mesh(new T.BoxGeometry(w,hh,d),new T.MeshLambertMaterial({color:c}));m.position.y=y;g.add(m)};
- bx(.6,.5,.4,0x333a4a,.25);bx(.6,.8,.4,ok(a.b)||new T.Color('hsl('+h+',70%,50%)'),.9);bx(.45,.45,.45,ok(a.h)||0xffd9a0,1.55);
- const t=a.t|0;if(t==1)bx(.5,.12,.5,0xe2231a,1.85);if(t==2)bx(.5,.2,.5,0xf5c518,1.9);if(t==3){bx(.6,.06,.6,0x222222,1.8);bx(.4,.4,.4,0x222222,2)}
- const c=document.createElement('canvas');c.width=256;c.height=64;const x=c.getContext('2d');x.font='bold 34px sans-serif';x.textAlign='center';const nm=(FR.includes(n)?'★ ':'')+((a.pz||[]).includes('gold')?'👑 ':'')+clean(n);x.fillStyle=FR.includes(n)?'#ffd54a':'#fff';x.strokeStyle='#000';x.lineWidth=6;x.strokeText(nm,128,44);x.fillText(nm,128,44);
- const sp=new T.Sprite(new T.SpriteMaterial({map:new T.CanvasTexture(c),depthTest:false}));sp.scale.set(2,.5,1);sp.position.y=2.3;g.add(sp);return g}
+  <section id="upload" hidden>
+    <h2>Dodaj film</h2>
+    <div class="row">
+      <input id="title" placeholder="Tytuł filmu">
+      <input id="videoFile" type="file" accept="video/*">
+      <select id="category"></select>
+      <button id="uploadButton">Opublikuj</button>
+    </div>
+    <p class="muted">Nie wrzucaj prywatnych nagrań. Pliki w publicznym buckecie mogą być oglądane przez osoby mające link.</p>
+  </section>
 
-/* ---- sterowanie ---- */
-addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'&&mode==='studio'){undo();return}if(mode==='play'&&e.key.length===1&&'1234'.includes(e.key)){const t=['👋','😂','👍','🔥'][+e.key-1];say(user,t);if(ch)ch.postMessage({id:pid,chat:t,n:user});return}keys[e.key.toLowerCase()]=true;if(e.key===' ')e.preventDefault()});
-addEventListener('keyup',e=>{keys[e.key.toLowerCase()]=false});
-const nokeys=()=>{for(const k in keys)keys[k]=false};addEventListener('blur',nokeys);document.addEventListener('visibilitychange',nokeys);
-let pd=null;const cv=$('#cv');
-cv.onpointerdown=e=>{pd={x:e.clientX,y:e.clientY,m:0,b:e.button};try{cv.setPointerCapture(e.pointerId)}catch(_){}};
-cv.oncontextmenu=e=>e.preventDefault();$('#stage').oncontextmenu=e=>e.preventDefault();
-cv.onpointermove=e=>{if(!pd)return;const dx=e.clientX-pd.x,dy=e.clientY-pd.y;pd.m+=Math.abs(dx)+Math.abs(dy);pd.x=e.clientX;pd.y=e.clientY;
- yaw-=dx*.008;pitch=Math.max(.1,Math.min(1.4,pitch+dy*.006))};
-cv.onpointerup=e=>{if(pd&&pd.m<6&&pd.b===0&&mode==='studio')click(e);pd=null};
-cv.onwheel=e=>{dist=Math.max(4,Math.min(50,dist+e.deltaY*.02))};
+  <section id="mod" hidden>
+    <h2>🛡️ Moderacja</h2>
+    <div id="modList"></div>
+  </section>
 
-/* ---- studio ---- */
-let sg=null,tool='add';const hist=[];
-function undo(){const h=hist.pop();if(!h)return;if(h[4]===null)del(h[0]);else put(h[1],h[2],h[3],h[4])}
-function startStudio(g){stop();init3();sg=g;loadG(g||{blocks:[]});hist.length=0;mode='studio';yaw=.8;pitch=.6;dist=18;tgt.set(0,0,0);grid.visible=true;scene.fog.near=40;scene.fog.far=110;show('stage');
- $('#hud').innerHTML=`<div class="bar"><button id="t1" class="on">Buduj</button><button id="t2" class="ghost">Usuń</button><input type="color" id="col" value="#e2231a">${['#e2231a','#2a7de1','#2fb344','#f5c518','#ffffff','#333333','#8b5a2b'].map(c=>`<button class="ghost sw" data-c="${c}" style="background:${c};width:28px;height:28px;padding:0"></button>`).join('')}<button id="un" class="ghost">↶</button><button id="cl" class="ghost">Wyczyść</button><input id="gn" placeholder="Nazwa gry" value="${esc(g?g.name:'')}"><button id="pub">Opublikuj</button><button id="ex" class="ghost">Wyjdź</button></div><div class="tip">Klik – stawiaj/usuwaj · przeciągnij – obrót · kółko – zoom · WASD – ruch</div>`;
- tool='add';$('#t1').onclick=()=>{tool='add';$('#t1').className='on';$('#t2').className='ghost'};
- $('#t2').onclick=()=>{tool='del';$('#t2').className='on';$('#t1').className='ghost'};
- $('#ex').onclick=home;
- $('#hud').onclick=e=>{const c=e.target.dataset.c;if(c)$('#col').value=c};
- $('#un').onclick=undo;$('#cl').onclick=()=>{if(confirm('Wyczyścić mapę?')){hist.length=0;[...blocks.keys()].forEach(del)}};
- $('#pub').onclick=async()=>{if(hasBad($('#gn').value))return alert('Nazwa zawiera niedozwolone słowa');const name=$('#gn').value.trim()||'Bez nazwy',arr=ls.get('rb_games',[]);
-  if(CLOUD){const row={name,author_name:user,blocks:[...blocks.values()].map(b=>[b.x,b.y,b.z,b.c])},r=g&&g.uid?await SB.from('games').update(row).eq('id',g.id):await SB.from('games').insert(row);if(r.error)return alert('Błąd zapisu: '+r.error.message);home();return}
-  const ng={id:g&&g.id!=='demo'?g.id:'g'+Date.now(),name,author:user,blocks:[...blocks.values()].map(b=>[b.x,b.y,b.z,b.c])};
-  const i=arr.findIndex(x=>x.id===ng.id);if(i<0)arr.push(ng);else arr[i]=ng;ls.set('rb_games',arr);sg=ng;home()}}
-function click(e){const ray=new T.Raycaster();ray.setFromCamera(new T.Vector2(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight)*2+1),cam);
- const h=ray.intersectObjects([ground,...bg.children])[0];if(!h)return;
- const p=h.point;
- if(tool==='del'||e.shiftKey){if(h.object!==ground){const o=h.object.position,x=Math.floor(o.x),y=Math.floor(o.y),z=Math.floor(o.z),k=x+','+y+','+z,b=blocks.get(k);if(b){hist.push([k,x,y,z,b.c]);del(k)}}return}
- const n=h.face.normal.clone().transformDirection(h.object.matrixWorld),
-  x=Math.floor(p.x+n.x*.5),y=Math.floor(p.y+n.y*.5),z=Math.floor(p.z+n.z*.5);
- if(Math.abs(x)<30&&Math.abs(z)<30&&y>=0&&y<30){const k=x+','+y+','+z,o=blocks.get(k);hist.push([k,x,y,z,o?o.c:null]);put(x,y,z,$('#col').value)}}
+  <section id="live">
+    <h2>🔴 Na żywo</h2>
+    <div id="goLive" class="row" hidden>
+      <input id="liveTitle" placeholder="Tytuł transmisji">
+      <label title="Mikrofon zostanie udostępniony tylko po zaznaczeniu"><input type="checkbox" id="mic"> 🎤 Mikrofon</label>
+      <button id="startCam">Nadaj z kamery</button>
+      <button id="startScreen">Nadaj ekran</button>
+    </div>
+    <div id="liveList"></div>
+    <div id="livePlayer" hidden>
+      <h3 id="liveTitleView"></h3>
+      <div class="live">
+        <video id="liveVideo" autoplay playsinline controls></video>
+        <div class="chat">
+          <div id="chatLog"></div>
+          <div class="row"><input id="chatInput" placeholder="Napisz na czacie" maxlength="300"><button id="chatSend">Wyślij</button></div>
+        </div>
+      </div>
+      <button id="micToggle" hidden></button>
+      <button id="leaveLive" class="danger">Wyjdź / zakończ transmisję</button>
+    </div>
+    <p class="muted">Transmisja działa peer-to-peer (WebRTC) – nadawca łączy się bezpośrednio z widzami, więc najlepiej sprawdza się dla kilku–kilkunastu osób.</p>
+  </section>
 
-/* ---- gra + serwery ---- */
-let me,ch=null,pid='',others={},vel=0,ground_=false,pos=new T.Vector3(.5,25,.5),face=0,sendT=0,srv='1';
-const solid=(x,y,z)=>blocks.has(Math.floor(x)+','+Math.floor(y)+','+Math.floor(z))||SOL.some(b=>x>=b[0]&&x<b[1]&&y>=b[2]&&y<b[3]&&z>=b[4]&&z<b[5]);
-const hit=(px,py,pz)=>{const r=.3;for(const a of[-r,r])for(const b of[-r,r])for(const h of[.1,.9,1.7])if(solid(px+a,py+h,pz+b))return true;return false};
-function startPlay(g,s){stop();init3();loadG(g);mode='play';srv=s;grid.visible=false;show('stage');
- CARG=!!g.car;BEEG=!!g.bee;BP=0;SOL=g.sol||[];ground.material.map=gtex(g.gt||'gr');ground.material.needsUpdate=true;clearInterval(tickT);tickT=setInterval(playTick,60000);LIM=CARG?180:(g.bee?60:29);scene.fog.near=CARG?60:40;scene.fog.far=CARG?220:110;shake=0;if(CARG){yaw=0;pitch=.6;car={h:Math.PI,v:0,dmg:0};pos.set(0,0,60);face=Math.PI;MOD=Object.assign({eng:0,grip:0,brk:0,col:null},ls.get('rb_mod_'+user,{}));me=buildMe();deco(g);sndStart()}else{pos.set(.5,25,.5);me=avatar(user,{...AV,pz:PZ});if(g.bee){deco(g);pos.set(.5,25,8)}}vel=0;scene.add(me);
- pid=Math.random().toString(36).slice(2);others={};
- try{ch=mkch('rb-'+g.id+'-'+s,m=>{if(!m||m.id===pid)return;
-  if(m.bye){drop(m.id);return}if(m.chat){say(m.n,m.chat);return}
-  let o=others[m.id];if(!o){o=others[m.id]={mesh:m.c?mkCar(m.a&&m.a.b,m.a&&m.a.pz):avatar(m.n,m.a),n:m.n};scene.add(o.mesh);if(FR.includes(m.n))say('★',m.n+' dołączył do serwera')}
-  o.t=performance.now();o.mesh.position.set(m.x,m.y,m.z);o.mesh.rotation.y=m.r})}catch(e){ch=null}
- $('#hud').innerHTML=`<div class="bar"><button id="ex" class="ghost">Wyjdź</button><span id="pl"></span><span id="cr"></span></div><div class="chat"><div id="log"></div><input id="msg" placeholder="Czat (Enter)" maxlength="120"></div><div class="pad"><button data-k="q">⟲</button><button data-k="w">▲</button><button data-k="e">⟳</button><button data-k="a">◀</button><button data-k=" ">⤒</button><button data-k="d">▶</button><span></span><button data-k="s">▼</button></div><div class="tip">${CARG?'W/S – gaz i hamulec · A/D – skręt · Spacja – ręczny · E – warsztat · R – naprawa (w warsztacie) · M – dźwięk · 1–4 – emotki':'WASD – ruch · Shift – bieg · Spacja – skok · R – respawn · 1–4 – emotki · Q/E lub przeciągnięcie – kamera'}</div>`;
- $('#ex').onclick=home;
- $('#msg').onkeydown=e=>{if(e.key==='Enter'&&e.target.value.trim()){const t=clean(e.target.value.trim());e.target.value='';say(user,t);if(ch)ch.postMessage({id:pid,chat:t,n:user})}};
- document.querySelectorAll('.pad button').forEach(b=>{const k=b.dataset.k,on=v=>e=>{e.preventDefault();keys[k]=v};b.onpointerdown=on(true);b.onpointerup=b.onpointerleave=b.onpointercancel=on(false)})}
-function say(n,t){const l=$('#log');if(!l)return;const d=document.createElement('div');d.textContent=clean(n)+': '+clean(t);l.appendChild(d);while(l.children.length>6)l.firstChild.remove();setTimeout(()=>d.remove(),15000)}
-function drop(id){const o=others[id];if(o){scene.remove(o.mesh);delete others[id]}}
-function stop(){if(ch){try{ch.postMessage({id:pid,bye:1});ch.close()}catch(e){}ch=null}
- Object.keys(others).forEach(drop);if(dg){scene.remove(dg);dg=null}deb.forEach(d=>scene.remove(d.m));deb.length=0;if(BEEG){saveProf();BEEG=false}if(skyTex){scene.background=skyTex;scene.fog.color.set(0xcfe6fa);sun.intensity=.85;R.toneMappingExposure=1.15;if(MOON)MOON.visible=false}nokeys();SOL=[];clearInterval(tickT);sndStop();if(ground){ground.material.map=gtex('gr');ground.material.needsUpdate=true}if(cam){cam.fov=60;cam.updateProjectionMatrix()}if(me){scene.remove(me);me=null}mode=null}
-addEventListener('pagehide',()=>{if(ch)try{ch.postMessage({id:pid,bye:1})}catch(e){}});
-let car={h:0,v:0,dmg:0},CARG=false,LIM=29,dg=null,shake=0,traffic=[],wmg=[],SOL=[];const deb=[];
-function mkCar(c,pz){c=/^#[0-9a-f]{6}$/i.test(c)?c:'#e2231a';const g=new T.Group(),L=k=>new T.MeshLambertMaterial({color:k}),E=k=>new T.MeshBasicMaterial({color:k}),pc=new T.MeshPhongMaterial({color:c,shininess:90,specular:0x777777}),gl=new T.MeshPhongMaterial({color:0x1b2a3a,shininess:120,specular:0xaaaaaa,transparent:true,opacity:.85}),
- b=(w,h,d,m,x,y,z)=>{const o=new T.Mesh(new T.BoxGeometry(w,h,d),m);o.position.set(x,y,z);o.castShadow=true;g.add(o)};
- b(1.8,.3,3.9,L(0x1a1a1a),0,.45,0);b(1.8,.5,3.7,pc,0,.8,0);b(1.5,.5,1.7,gl,0,1.3,-.15);b(1.6,.08,1.8,pc,0,1.58,-.15);
- b(1.9,.22,.25,L(0x222222),0,.55,2);b(1.9,.22,.25,L(0x222222),0,.55,-2);b(.9,.18,.06,L(0x111111),0,.8,1.86);
- for(const x of[-.65,.65]){b(.4,.2,.1,E(0xfff6c9),x,.9,1.87);b(.4,.18,.1,E(0xff2a2a),x,.9,-1.87);b(.15,.12,.2,pc,x*1.5,1.1,.5)}
- b(1.6,.07,.4,L(0x111111),0,1.4,-1.8);b(.08,.3,.1,L(0x111111),-.6,1.2,-1.75);b(.08,.3,.1,L(0x111111),.6,1.2,-1.75);
- for(const x of[-.95,.95])for(const z of[-1.25,1.25]){const w=new T.Mesh(new T.CylinderGeometry(.42,.42,.32,14),L(0x111111));w.rotation.z=Math.PI/2;w.position.set(x,.42,z);w.castShadow=true;g.add(w);const r=new T.Mesh(new T.CylinderGeometry(.24,.24,.34,10),L(0xc4cad1));r.rotation.z=Math.PI/2;r.position.set(x,.42,z);g.add(r)}
- if(Array.isArray(pz)&&pz.includes('neon')){const n=new T.Mesh(new T.PlaneGeometry(2.4,4.4),new T.MeshBasicMaterial({color:0x00e5ff,transparent:true,opacity:.55}));n.rotation.x=-Math.PI/2;n.position.y=.06;g.add(n)}
- return g}
-function mkCarOld(c){c=/^#[0-9a-f]{6}$/i.test(c)?c:'#e2231a';const g=new T.Group(),m=(w,h,d,col,x,y,z)=>{const o=new T.Mesh(new T.BoxGeometry(w,h,d),new T.MeshLambertMaterial({color:col}));o.position.set(x,y,z);o.castShadow=true;g.add(o)};
- m(1.8,.6,3.8,c,0,.65,0);m(1.5,.55,1.9,0x2b3a55,0,1.2,-.2);m(.35,.2,.1,0xfff3b0,-.6,.7,1.92);m(.35,.2,.1,0xfff3b0,.6,.7,1.92);m(.35,.2,.1,0xc0171b,-.6,.7,-1.92);m(.35,.2,.1,0xc0171b,.6,.7,-1.92);
- for(const x of[-.95,.95])for(const z of[-1.2,1.2]){const w=new T.Mesh(new T.CylinderGeometry(.4,.4,.3,12),new T.MeshLambertMaterial({color:0x111111}));w.rotation.z=Math.PI/2;w.position.set(x,.4,z);g.add(w)}
- return g}
-const carHit=(x,z,h)=>{const c=Math.cos(h),s=Math.sin(h);for(const lx of[-.9,0,.9])for(const lz of[-1.9,0,1.9]){const wx=x+lx*c+lz*s,wz=z-lx*s+lz*c;if(solid(wx,.5,wz)||solid(wx,1.5,wz))return true}return false};
-function boom(x,z,imp){thud(imp);for(let i=0;i<Math.min(14,imp|0);i++){const m=new T.Mesh(BG,mat(['#dddddd','#e2231a','#333333','#f5c518'][i%4]));m.scale.setScalar(.15+Math.random()*.2);m.position.set(x,.8,z);scene.add(m);deb.push({m,vx:(Math.random()-.5)*imp*.6,vy:3+Math.random()*imp*.3,vz:(Math.random()-.5)*imp*.6,t:1.6})}}
-function lineTex(){const c=document.createElement('canvas');c.width=16;c.height=64;const x=c.getContext('2d');x.fillStyle='#3b3f46';x.fillRect(0,0,16,64);for(let i=0;i<70;i++){x.fillStyle=i%2?'rgba(255,255,255,.07)':'rgba(0,0,0,.12)';x.fillRect(Math.random()*16|0,Math.random()*64|0,1,1)}x.fillStyle='#f5f5f5';x.fillRect(7,8,2,24);const t=new T.CanvasTexture(c);t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(1,340/8);return t}
-function deco(g){if(g.bee)return beeDeco(g);dg=new T.Group();wmg=[];for(const k of[0,1]){const r=new T.Mesh(new T.PlaneGeometry(10,340),new T.MeshLambertMaterial({map:lineTex()}));r.rotation.x=-Math.PI/2;if(k)r.rotation.z=Math.PI/2;r.position.y=.03+k*.01;r.receiveShadow=true;dg.add(r)}
- for(const x of[-4.6,4.6]){const e=new T.Mesh(new T.PlaneGeometry(.25,340),mat('#f2f2f2'));e.rotation.x=-Math.PI/2;e.position.set(x,.045,0);dg.add(e)}
- const cone=new T.ConeGeometry(1,1,7),cyl=new T.CylinderGeometry(1,1,1,7),ico=new T.IcosahedronGeometry(1,0);
- const add=(geo,m,x,y,z,sx,sy,sz,sh)=>{const o=new T.Mesh(geo,m);o.position.set(x,y,z);o.scale.set(sx,sy,sz);o.castShadow=sh;dg.add(o)};
- for(const[t,x,z,r]of g.dec||[]){const X=x+.5,Z=z+.5;
-  if(t=='pine'){const H=6+r*6;add(cyl,mat('#5a3d22'),X,H/2,Z,.3,H,.3,true);for(let i=0;i<3;i++)add(cone,mat(i%2?'#1d5c34':'#236b3b'),X,H*(.35+i*.2)+1.8,Z,2.6-i*.6,3.6,2.6-i*.6,true)}
-  else if(t=='oak'){add(cyl,mat('#6b4a2b'),X,1.8,Z,.35,3.6,.35,true);add(ico,mat(r>.5?'#3b8f3d':'#4aa04a'),X,4.6,Z,2.2,1.9,2.2,true)}
-  else if(t=='bush')add(ico,mat('#3f8f3a'),X,.45,Z,.8+r*.5,.6,.8+r*.5,false);
-  else if(t=='rock')add(ico,mat('#8c9096'),X,.55,Z,.9,.7,.9,true);
-  else if(t=='bx'){const[w,h,d,c,rc,cn]=r,cx=x+w/2,cz=z+d/2;add(BG,mat(c),cx,h/2,cz,w,h,d,true);if(cn)add(cone,mat(rc),cx,h+2.5,cz,Math.max(w,d)*.85,5,Math.max(w,d)*.85,true);else add(BG,mat(rc),cx,h+.4,cz,w+.6,.8,d+.6,true)}
-  else if(t=='wm'){const cx=x+2,cz=z+2;add(BG,mat('#f3efe6'),cx,3.5,cz,4,7,4,true);add(cone,mat('#5a3d22'),cx,8,cz,3,2,3,true);const g2=new T.Group();g2.position.set(cx,6.5,cz+2.3);for(const q of[0,1]){const o=new T.Mesh(BG,mat('#c9a66b'));o.scale.set(q?.5:7,q?7:.5,.15);g2.add(o)}dg.add(g2);wmg.push(g2)}
-  else if(t=='fd'){const o=new T.Mesh(new T.PlaneGeometry(r[0],r[1]),mat(r[2]));o.rotation.x=-Math.PI/2;o.position.set(x,.02,z);dg.add(o)}
-  else if(t=='birch'){const H=5+r*4;add(cyl,mat('#ece8dc'),X,H/2,Z,.22,H,.22,true);add(ico,mat(r>.5?'#7fbf5a':'#6fb04c'),X,H+.8,Z,1.7,2.1,1.7,true)}}
- traffic=[];const cc=['#2a7de1','#f5c518','#2fb344','#ffffff','#8e44ad','#e67e22','#16a085','#333333'];
- for(let i=0;i<8;i++){const dir=i<4?-1:1,m=mkCar(cc[i]);m.rotation.y=dir<0?Math.PI:0;const t={m,dir,x:dir<0?-2.5:2.5,z:(dir<0?-140:-105)+(i%4)*70,sp:7+Math.random()*4,stun:0};m.position.set(t.x,0,t.z);dg.add(m);traffic.push(t)}
- scene.add(dg)}
-const CARS=[{n:'Sedan',sp:30,ac:14,h:1.9,s:[1,1,1]},{n:'Sportowe',sp:42,ac:20,h:2.1,s:[.95,.85,1.05]},{n:'SUV',sp:26,ac:11,h:1.6,s:[1.1,1.25,1.1]},{n:'Pickup',sp:27,ac:12,h:1.6,s:[1.1,1.15,1.25]},{n:'Mini',sp:24,ac:13,h:2.3,s:[.85,.9,.8]}],WS={x:10,z:55},PASSES={gold:{n:'Złota korona przy nicku',p:20},neon:{n:'Neon pod autem',p:15},smoke:{n:'Tęczowy dym',p:10}};
-let CT=0,MOD={eng:0,grip:0,brk:0,col:null},W={play:0,spent:0},PZ=[],tickT=0,au=null,osc=null,gn=null,mute=false;
-const bal=()=>Math.floor(W.play/288)-W.spent,wsave=()=>ls.set('rb_w_'+user,{play:W.play,spent:W.spent,pz:PZ});
-async function loadWallet(){if(CLOUD){const a=await SB.from('wallets').select('play_seconds,spent').maybeSingle(),b=await SB.from('passes').select('pass_id');W={play:a.data?a.data.play_seconds:0,spent:a.data?a.data.spent:0};PZ=(b.data||[]).map(r=>r.pass_id)}else{const w=ls.get('rb_w_'+user,{play:0,spent:0,pz:[]});W={play:w.play,spent:w.spent};PZ=w.pz||[]}}
-async function playTick(){if(CLOUD){const r=await SB.rpc('tick');if(r.data){W.play=r.data.play;W.spent=r.data.spent}}else{W.play+=60;wsave()}}
-function openShop(){const r=()=>{$('#dlg').innerHTML=`<b>Sklep – 💰 ${bal()} Pobloxów</b><small>Pobloxy dostajesz za granie: 25 za 2 godziny. Gry są darmowe, tu kupisz tylko ozdoby.</small>${Object.entries(PASSES).map(([k,v])=>`<div class="row" style="justify-content:space-between"><span>${v.n} (${v.p})</span>${PZ.includes(k)?'<small>Masz</small>':`<button data-b="${k}">Kup</button>`}</div>`).join('')}<small id="shm"></small><button id="shc" class="ghost">Zamknij</button>`;
- $('#shc').onclick=()=>$('#ov').hidden=true;
- $('#dlg').onclick=async e=>{const k=e.target.dataset.b;if(!k)return;if(bal()<PASSES[k].p){$('#shm').textContent='Za mało Pobloxów';return}
-  if(CLOUD){const x=await SB.rpc('buy_pass',{p:k});if(x.error){$('#shm').textContent='Błąd: '+x.error.message;return}await loadWallet()}else{PZ.push(k);W.spent+=PASSES[k].p;wsave()}
-  r();$('#me').textContent='👤 '+user+' · 💰 '+bal()+' Pobloxów'}};r();$('#ov').hidden=false}
-function openLobby(g,s){$('#dlg').innerHTML=`<b>Car Crash Simulator</b><label>Mapa <select id="lm"><option value="pl">Polska – wioska i las</option><option value="tal">Estonia – Tallinn, Stare Miasto</option><option value="saa">Estonia – Saaremaa (wiatraki)</option></select></label><label>Auto <select id="lc">${CARS.map((c,i)=>`<option value="${i}">${c.n}</option>`).join('')}</select></label><small>W Car Crash wszystko jest za darmo.</small><div class="row"><button id="lg">Jedź</button><button id="lx" class="ghost">Anuluj</button></div>`;
- $('#lx').onclick=()=>$('#ov').hidden=true;$('#lg').onclick=()=>{CT=+$('#lc').value;const m=$('#lm').value;$('#ov').hidden=true;startPlay(crash(m),s)};$('#ov').hidden=false}
-function openWs(){const o=k=>`<select id="w${k}">${[0,1,2,3].map(i=>`<option value="${i}"${MOD[k]==i?' selected':''}>Poziom ${i}</option>`).join('')}</select>`;
- $('#dlg').innerHTML=`<b>🔧 Warsztat (wszystko za darmo)</b><label>Lakier <input type="color" id="wc" value="${MOD.col||AV.b||'#e2231a'}"></label><label>Silnik ${o('eng')}</label><label>Opony i zawieszenie ${o('grip')}</label><label>Hamulce ${o('brk')}</label><div class="row"><button id="wr">Napraw auto</button><button id="wx" class="ghost">Zamknij</button></div>`;
- $('#wx').onclick=()=>{$('#ov').hidden=true};$('#wr').onclick=()=>{car.dmg=0;car.v=0;$('#ov').hidden=true};
- $('#dlg').onchange=e=>{const t=e.target;if(t.id=='wc'){MOD.col=t.value;const p=me.position.clone(),ry=me.rotation.y;scene.remove(me);me=buildMe();me.position.copy(p);me.rotation.y=ry;scene.add(me)}else if(['weng','wgrip','wbrk'].includes(t.id))MOD[t.id.slice(1)]=+t.value;ls.set('rb_mod_'+user,MOD)};$('#ov').hidden=false}
-function buildMe(){const w=new T.Group(),i=mkCar(MOD.col||AV.b,PZ),s=CARS[CT].s;i.scale.set(s[0],s[1],s[2]);w.add(i);w.inner=i;return w}
-function sndStart(){try{const A=window.AudioContext||window.webkitAudioContext;au=au||new A();osc=au.createOscillator();gn=au.createGain();osc.type='sawtooth';gn.gain.value=0;osc.connect(gn);gn.connect(au.destination);osc.start()}catch(e){}}
-function sndStop(){try{osc&&osc.stop()}catch(e){}osc=gn=null}
-function sndUpd(v){if(osc&&gn){osc.frequency.value=45+Math.abs(v)*5;gn.gain.value=mute?0:.025+Math.min(.03,Math.abs(v)*.001)}}
-function thud(imp){if(!au||mute)return;try{const o=au.createOscillator(),g=au.createGain(),t=au.currentTime;o.type='square';o.frequency.setValueAtTime(140,t);o.frequency.exponentialRampToValueAtTime(30,t+.25);g.gain.setValueAtTime(Math.min(.25,imp*.01),t);g.gain.exponentialRampToValueAtTime(.001,t+.3);o.connect(g);g.connect(au.destination);o.start();o.stop(t+.3)}catch(e){}}
-const GT={};function gtex(k){if(GT[k])return GT[k];const P={gr:['#6fbf63','#5fae55','#82cf74'],st:['#8d8f93','#7a7c80','#a3a5a9'],sa:['#6aa85a','#5a9a4c','#c9b37b']}[k],c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d');x.fillStyle=P[0];x.fillRect(0,0,64,64);for(let i=0;i<220;i++){x.fillStyle=P[1+i%2];x.fillRect(Math.random()*64|0,Math.random()*64|0,2,2)}const t=new T.CanvasTexture(c);t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(100,100);t.magFilter=T.NearestFilter;return GT[k]=t}
-function wshop(B){const w='#8a8f98',bx=(x0,y0,z0,a,h,d,c)=>{for(let x=0;x<a;x++)for(let y=0;y<h;y++)for(let z=0;z<d;z++)B.push([x0+x,y0+y,z0+z,c])};bx(13,0,52,1,3,7,w);bx(8,0,52,5,3,1,w);bx(8,0,58,5,3,1,w);bx(8,3,52,6,1,7,'#5b6068');bx(8,4,52,1,1,7,'#f5c518')}
-function crash2(M){const B=[],D=[],S=[];let s=M=='tal'?11:23;const rn=()=>(s=s*16807%2147483647)/2147483647,ph=(x,z)=>Math.hypot(x-10,z-55)>20,bd=(x,z,w,h,d,c,rc,cn)=>{D.push(['bx',x,z,[w,h,d,c,rc,cn]]);S.push([x,x+w,0,h,z,z+d])};
- wshop(B);
- for(let z=-160;z<=160;z+=8)if(Math.abs(z)>6)for(const x of[-6,5])B.push([x,0,z,(z/8&1)?'#e2231a':'#f5f5f5']);
- for(let z=-144;z<=144;z+=32)if(Math.abs(z)>8)for(const x of[-8,7]){for(let y=0;y<4;y++)B.push([x,y,z,'#6b7078']);B.push([x,4,z,'#fff3b0'])}
- bd(-176,-176,352,3,1,'#777777','#777777');bd(-176,175,352,3,1,'#777777','#777777');bd(-176,-176,1,3,352,'#777777','#777777');bd(175,-176,1,3,352,'#777777','#777777');
- if(M=='tal'){const pc=['#e8c9a0','#d9a38b','#c9d6a3','#a9c4d9','#e6d28a'],rc=['#b5442e','#8a3b2a','#c1572f'];
-  for(let z=-150;z<=150;z+=11){if(Math.abs(z)<9||!ph(10,z))continue;for(const x of[-15,10])bd(x,z,5,5+(rn()*3|0),9,pc[rn()*5|0],rc[rn()*3|0])}
-  for(const[x,z]of[[-40,-60],[40,-90],[-45,70],[45,100]])bd(x,z,6,16,6,'#cfc7b8','#2f6b4f',1);
-  bd(-30,-30,12,6,10,'#e6d9bd','#b5442e');
-  for(let n=0,t=0;t<14&&n<300;n++){const x=Math.round(-120+rn()*240),z=Math.round(-150+rn()*300);if(Math.abs(x)>20&&Math.abs(z)>12&&ph(x,z)){t++;B.push([x,0,z,'#6b4a2b'],[x,1,z,'#6b4a2b']);D.push(['oak',x,z,rn()])}}}
- else{const hc=['#9c3d2e','#8a3b2a','#a8532f'];
-  for(let i=0;i<6;i++){const x=i%2?-24-(rn()*30|0):22+(rn()*30|0),z=-120+i*40;if(ph(x,z))bd(x,z,7,3,9,hc[i%3],'#3b3b3b')}
-  for(const[x,z]of[[-45,-30],[-60,60],[50,-60],[70,40],[-30,110]]){D.push(['wm',x,z,0]);S.push([x,x+4,0,7,z,z+4])}
-  D.push(['fd',-60,-10,[30,24,'#d8c45a']],['fd',45,20,[26,30,'#8fbf4a']],['fd',60,-120,[40,30,'#3f7fbf']]);
-  for(let n=0,t=0;t<110&&n<2000;n++){const x=Math.round(-170+rn()*340),z=Math.round(-170+rn()*340);if(Math.abs(x)>10&&Math.abs(z)>10&&ph(x,z)){t++;B.push([x,0,z,'#6b4a2b'],[x,1,z,'#6b4a2b']);D.push([rn()<.5?'pine':'birch',x,z,rn()])}}
-  for(let n=0,t=0;t<30&&n<500;n++){const x=Math.round(-170+rn()*340),z=Math.round(-170+rn()*340);if(Math.abs(x)>8&&Math.abs(z)>8){t++;D.push(['bush',x,z,rn()])}}}
- return{id:'crash-'+M,name:M=='tal'?'Car Crash – Tallinn':'Car Crash – Saaremaa',author:'MójRoblox',car:true,blocks:B,dec:D,sol:S,gt:M=='tal'?'st':'sa'}}
-const FDS=[{n:'Łąka',x:0,z:14,lv:1,m:1,c:['#ff5d8f','#ffd93d','#a66cff','#ffffff'],g:'#86cf74'},{n:'Mniszek',x:-32,z:14,lv:2,m:1.5,c:['#ffe14d','#fff3a0'],g:'#9bd46e'},{n:'Słonecznik',x:32,z:14,lv:3,m:2,c:['#ffc400','#ff9f1a'],g:'#c9d46a'},{n:'Niebieskie kwiaty',x:32,z:-36,lv:5,m:3,c:['#4a7dff','#7fb0ff'],g:'#6fbf9a'},{n:'Grzybowa łąka',x:-32,z:-36,lv:7,m:4.2,c:['#e2231a','#f2f2f2'],g:'#7aa86a'},{n:'Koniczyna',x:0,z:48,lv:10,m:6,c:['#3fbf5a','#8be08a'],g:'#5faf6a'}],
- TOOLS=[{n:'Łopatka',m:1,p:0},{n:'Wiaderko',m:1.5,p:150},{n:'Odkurzacz pyłku',m:2.2,p:800},{n:'Mega-odkurzacz',m:3.5,p:4000},{n:'Złoty zbieracz',m:5,p:20000}],
- lvOf=t=>1+Math.floor(Math.sqrt(t/40)),HV={x:.5,z:-23.5},SH={x:16.5,z:-22.5};
-function beeGame(){const B=[],D=[];let s=5;const rn=()=>(s=s*16807%2147483647)/2147483647,sh=(x0,z0,c1,c2,rc)=>{for(let x=0;x<5;x++)for(let z=0;z<5;z++){const e=x==0||z==0||x==4||z==4;for(let y=0;y<3;y++)if(e&&!(x==2&&z==4&&y<2))B.push([x0+x,y,z0+z,(x+y+z)%2?c1:c2]);B.push([x0+x,3,z0+z,rc])}};
- sh(-2,-26,'#f5c518','#e0a800','#c98f00');sh(14,-25,'#e8e0d0','#d9d0bd','#5b8dd6');
- const fb=(x,z)=>{B.push([x,0,z,'#f2f2f2']);if((x+z)%2==0)B.push([x,1,z,'#f2f2f2'])};
- for(let x=-12;x<=26;x++){if(!((x>=0&&x<=3)||(x>=15&&x<=18)))fb(x,-16);fb(x,-31)}
- for(let z=-30;z<=-17;z++){fb(-12,z);fb(26,z)}
- FDS.forEach((f,fi)=>{for(let i=0;i<32;i++){const a=rn()*6.283,q=Math.sqrt(rn())*10;D.push(['fl',Math.round(f.x+Math.cos(a)*q),Math.round(f.z+Math.sin(a)*q),rn(),fi])}});
- for(let i=0;i<28;i++){const a=i/28*6.283;D.push(['tr',Math.round(Math.cos(a)*58),Math.round(Math.sin(a)*58),rn()])}
- return{id:'bee',name:'Pszczeli Rój',author:'MójRoblox',bee:true,blocks:B,dec:D,sol:[[-33.2,-30.8,0,5,-37.2,-34.8]],gt:'gr'}}
-const DC=new T.Color('#8ecbff'),NG=new T.Color('#0a1030'),NC=new T.Color();
-function dayNight(){const k=Math.min(1,Math.max(0,.5-Math.cos(performance.now()/240000*6.283)*.8));NC.copy(DC).lerp(NG,k);scene.background=NC;scene.fog.color.copy(NC);sun.intensity=.85*(1-.8*k);R.toneMappingExposure=1.15-.6*k;if(!MOON){MOON=new T.Mesh(new T.SphereGeometry(4,16,12),new T.MeshBasicMaterial({color:0xfff2a8,fog:false}));scene.add(MOON)}MOON.visible=k>.35;MOON.position.set(pos.x-60,70,pos.z-110)}
-function hcUp(){if(HCn===BS.bees)return;HCn=BS.bees;const pal=['#ff5d8f','#4a7dff','#3fbf5a','#a66cff','#ff8a3d','#00c2c2','#f5c518','#e2231a'];HC.forEach((h,i)=>{h.material=mat(i<BS.bees?pal[i%8]:'#7a5b00')})}
-function hudUp(){const a=$('#bhh');if(!a)return;a.textContent=BS.honey|0;$('#bph').textContent=(BP|0)+'/'+BS.cap;$('#bpf').style.width=Math.min(100,BP/BS.cap*100)+'%';const s=document.querySelector('.hb .sl');if(s)s.textContent=['🥄','🪣','🌀','🌪️','👑'][BS.tool]}
-function dlgMsg(h){$('#dlg').innerHTML=h+'<button id="mx" class="ghost">Zamknij</button>';$('#mx').onclick=()=>$('#ov').hidden=true;$('#dlg').onclick=null;$('#ov').hidden=false}
-function beeHud(){const h=$('#hud');if(!h||$('#bh'))return;const d=document.createElement('div');d.id='bh';
- d.innerHTML='<div class="bt"><div class="bb"><span>Honey</span><b id="bhh">0</b></div><div class="bb"><span>Pollen</span><div class="bf"><i id="bpf"></i><b id="bph"></b></div></div></div><div class="ib"><button data-i="egg">🥚</button><button data-i="help">❓</button><button data-i="face">😊</button><button data-i="medal">🏅</button><button data-i="gear">⚙️</button><button data-i="shop">💰</button></div><div class="hb">'+'<div class="sl"></div>'.repeat(7)+'</div>';h.appendChild(d);
- d.querySelector('.ib').onclick=e=>{const i=e.target.dataset.i;if(!i)return;
-  if(i=='egg')dlgMsg('<b>🥚 Twoje pszczoły</b><small>Masz '+BS.bees+' pszczół. Każda zbiera pyłek szybciej, kolejne kupisz w ulu. Widzisz je też w plastrze obok ula.</small>');
-  else if(i=='help')dlgMsg('<b>❓ Jak grać</b><small>Chodź po kwiatach, żeby zbierać pyłek. W ulu zamieniasz go w miód (E). Za miód kupujesz pszczoły, plecak i narzędzia. Nowe pola odblokowujesz poziomami.</small>');
-  else if(i=='face'){say(user,'😊');if(ch)ch.postMessage({id:pid,chat:'😊',n:user})}
-  else if(i=='medal')dlgMsg('<b>🏅 Poziom '+lvOf(BS.total)+'</b><small>Łączny miód: '+(BS.total|0)+'. Zadania bierzesz w sklepie narzędzi.</small>');
-  else if(i=='gear'){mute=!mute;say('⚙️','Dźwięk: '+(mute?'wyłączony':'włączony'))}
-  else if(i=='shop')openShop()}}
-function lbl(t,x,y,z,sc){const c=document.createElement('canvas');c.width=512;c.height=96;const q=c.getContext('2d');q.font='bold 44px sans-serif';q.textAlign='center';q.lineWidth=8;q.strokeStyle='#000';q.fillStyle='#fff';q.strokeText(t,256,60);q.fillText(t,256,60);const s=new T.Sprite(new T.SpriteMaterial({map:new T.CanvasTexture(c),depthTest:false}));s.position.set(x,y,z);s.scale.set(sc*5.3,sc,1);dg.add(s)}
-function beeDeco(g){dg=new T.Group();wmg=[];FL=[];BM=[];lastLv=lvOf(BS.total);const cone=new T.ConeGeometry(1,1,7),ico=new T.IcosahedronGeometry(1,0),cyl=new T.CylinderGeometry(1,1,1,6),add=(geo,m,x,y,z,sx,sy,sz)=>{const o=new T.Mesh(geo,m);o.position.set(x,y,z);o.scale.set(sx,sy,sz);o.castShadow=true;dg.add(o);return o};
- FDS.forEach(f=>{const d=new T.Mesh(new T.CircleGeometry(11.5,24),mat(f.g));d.rotation.x=-Math.PI/2;d.position.set(f.x,.02,f.z);d.receiveShadow=true;dg.add(d);lbl(f.n+' (Lv.'+f.lv+')',f.x,4,f.z,1.6)});
- lbl('UL',.5,5.5,-23.5,1.6);lbl('Sklep narzędzi',16.5,4.8,-22.5,1.6);
- for(const[t,x,z,r,fi]of g.dec){const X=x+.5,Z=z+.5;
-  if(t=='fl'){const f=FDS[fi],cs=f.c;add(cyl,mat('#3f8f3a'),X,.25,Z,.05,.5,.05);const hd=add(ico,mat(cs[r*cs.length|0]),X,.55,Z,.28,.14,.28);FL.push({x:X,z:Z,p:10*f.m,mx:10*f.m,f,m:hd})}
-  else{const H=5+r*4;add(cyl,mat('#5a3d22'),X,H/2,Z,.3,H,.3);add(cone,mat('#236b3b'),X,H*.6+1.8,Z,2.4,3.6,2.4);add(cone,mat('#1d5c34'),X,H*.8+1.8,Z,1.7,3.2,1.7)}}
- add(cyl,mat('#f2eadf'),-32,2.5,-36,1.2,5,1.2);add(ico,mat('#e2231a'),-32,5.4,-36,4.2,1.5,4.2);for(let i=0;i<6;i++){const a=i*1.05;add(ico,mat('#ffffff'),-32+Math.cos(a)*2.2,6.4,-36+Math.sin(a)*2.2,.45,.2,.45)}
- add(BG,mat('#e0a800'),-6,3.3,-23,6,6.6,.4);HC=[];HCn=-1;for(let r=0;r<5;r++)for(let c=0;c<5;c++){const h=add(cyl,mat('#7a5b00'),-6+(c-2)*1.1,1.2+r*1.1,-22.7,.5,.15,.5);h.rotation.x=Math.PI/2;HC.push(h)}
- scene.add(dg)}
-function stepBee(dt){dayNight();hcUp();const hv=Math.hypot(pos.x-HV.x,pos.z-HV.z),sh=Math.hypot(pos.x-SH.x,pos.z-SH.z),t=performance.now()/1000,lv=lvOf(BS.total),tm=TOOLS[BS.tool].m;
- if(lv>lastLv){say('⭐','Awans na poziom '+lv+'!');lastLv=lv}
- let need=0;
- for(const o of FL){if(o.p<o.mx)o.p=Math.min(o.mx,o.p+dt*.2*o.f.m);if(Math.abs(o.x-pos.x)<1.3&&Math.abs(o.z-pos.z)<1.3&&pos.y<1.2){if(lv<o.f.lv)need=o.f.lv;else if(BP<BS.cap&&o.p>0){const k=Math.min(o.p,BS.cap-BP,dt*(2+BS.bees*1.2)*tm);o.p-=k;BP+=k}}o.m.scale.y=.14*(.4+.6*o.p/o.mx)}
- if(hv<5&&BP>0){const c=Math.min(BP,10*dt);BP-=c;BS.honey+=c;BS.total+=c}
- while(BM.length<Math.min(25,BS.bees)){const m=new T.Mesh(new T.IcosahedronGeometry(.13,0),mat('#ffd400'));dg.add(m);BM.push(m)}
- BM.forEach((m,i)=>{const a=t*(1.2+i*.07)+i*2.1,rr=1.2+(i%4)*.35;m.position.set(pos.x+Math.cos(a)*rr,pos.y+1.7+Math.sin(t*3+i)*.25,pos.z+Math.sin(a)*rr)});
- const a0=40*(lv-1)**2,a1=40*lv*lv,cr=$('#cr');beeHud();hudUp();if(cr)cr.textContent=' Lv.'+lv+' ('+Math.round((BS.total-a0)/(a1-a0)*100)+'%) · 🐝 '+BS.bees+' · 💰 '+bal()+(need?' · 🔒 wymagany poziom '+need:'')+(hv<5?' · E – ul':sh<5?' · E – sklep':'');
- const tp=document.querySelector('.tip');if(tp&&tp.dataset.b!=='1'){tp.dataset.b='1';tp.textContent='Zbieraj pyłek z kwiatów · w ulu zamienia się w miód · E – ul i sklep narzędzi · kolejne pola odblokowuję poziomami'}
- if(keys.e&&$('#ov').hidden){if(hv<5){keys.e=false;openHive()}else if(sh<5){keys.e=false;openShopB()}}
- sv+=dt;if(sv>90){sv=0;saveProf()}}
-function openHive(){const cb=()=>Math.round(10*Math.pow(1.45,BS.bees-1)),cg=()=>Math.round(BS.cap*1.5),cs=()=>40*(BS.spd+1);
- const r=()=>{$('#dlg').innerHTML=`<b>🐝 Ul – 🍯 ${BS.honey|0} · poziom ${lvOf(BS.total)}</b><small>Miód zdobywasz, zanosząc pyłek do ula. Pszczoły zbierają pyłek szybciej.</small><div class="row" style="justify-content:space-between"><span>+1 pszczoła (${cb()})</span><button data-u="b">Kup</button></div><div class="row" style="justify-content:space-between"><span>Większy plecak +10 (${cg()})</span><button data-u="g">Kup</button></div><div class="row" style="justify-content:space-between"><span>Szybsze buty (${cs()})${BS.spd>=10?' MAX':''}</span><button data-u="s">Kup</button></div><button id="hx" class="ghost">Zamknij</button>`;
-  $('#hx').onclick=()=>$('#ov').hidden=true;
-  $('#dlg').onclick=e=>{const u=e.target.dataset.u;if(!u)return;const c=u=='b'?cb():u=='g'?cg():cs();if(BS.honey<c||(u=='s'&&BS.spd>=10))return;BS.honey-=c;if(u=='b')BS.bees++;if(u=='g')BS.cap+=10;if(u=='s')BS.spd++;saveProf();r()}};r();$('#ov').hidden=false}
-function openShopB(){const lv=lvOf(BS.total),qt=Math.round(30*Math.pow(1.35,lv-1));
- const r=()=>{const q=BS.q,done=q?BS.total-q.s:0,nx=BS.tool+1<TOOLS.length?TOOLS[BS.tool+1]:null;
-  $('#dlg').innerHTML=`<b>🛠️ Sklep narzędzi – 🍯 ${BS.honey|0}</b><small>Masz: ${TOOLS[BS.tool].n} (x${TOOLS[BS.tool].m})</small>${nx?`<div class="row" style="justify-content:space-between"><span>${nx.n} x${nx.m} (${nx.p})</span><button data-t="1">Kup</button></div>`:'<small>Masz najlepsze narzędzie.</small>'}<b>Zadanie</b>${q?`<small>Zanieś ${q.t} miodu: ${Math.min(q.t,done|0)}/${q.t}</small>${done>=q.t?'<button data-q="c">Odbierz nagrodę</button>':''}`:`<small>Zanieś ${qt} miodu do ula, nagroda: ${Math.round(qt*1.5)} miodu.</small><button data-q="a">Przyjmij zadanie</button>`}<button id="sx" class="ghost">Zamknij</button>`;
-  $('#sx').onclick=()=>$('#ov').hidden=true;
-  $('#dlg').onclick=e=>{const d=e.target.dataset;if(d.t&&nx&&BS.honey>=nx.p){BS.honey-=nx.p;BS.tool++}if(d.q=='a')BS.q={t:qt,s:BS.total};if(d.q=='c'&&q&&BS.total-q.s>=q.t){BS.honey+=Math.round(q.t*1.5);BS.q=null}saveProf();r()}};r();$('#ov').hidden=false}
-function beeGameOld(){const B=[],D=[];let s=5;const rn=()=>(s=s*16807%2147483647)/2147483647;
- for(let x=0;x<5;x++)for(let z=0;z<5;z++){const e=x==0||z==0||x==4||z==4;for(let y=0;y<3;y++)if(e&&!(x==2&&z==4&&y<2))B.push([x-2,y,z-26,(x+y+z)%2?'#f5c518':'#e0a800'])}
- for(let x=0;x<5;x++)for(let z=0;z<5;z++)B.push([x-2,3,z-26,'#c98f00']);
- for(let n=0,t=0;t<150&&n<900;n++){const x=Math.round(-27+rn()*54),z=Math.round(-27+rn()*54);if(z<-17&&Math.abs(x)<8)continue;t++;D.push(['fl',x,z,rn()])}
- for(let i=0;i<16;i++){const a=i/16*6.283;D.push(['tr',Math.round(Math.cos(a)*31),Math.round(Math.sin(a)*31),rn()])}
- return{id:'bee',name:'Pszczeli Rój',author:'MójRoblox',bee:true,blocks:B,dec:D,sol:[],gt:'gr'}}
-function beeDecoOld(g){dg=new T.Group();wmg=[];FL=[];BM=[];const cone=new T.ConeGeometry(1,1,7),ico=new T.IcosahedronGeometry(1,0),cyl=new T.CylinderGeometry(1,1,1,6),cols=['#ff5d8f','#ffd93d','#a66cff','#ffffff','#ff8a3d'],add=(geo,m,x,y,z,sx,sy,sz)=>{const o=new T.Mesh(geo,m);o.position.set(x,y,z);o.scale.set(sx,sy,sz);o.castShadow=true;dg.add(o);return o};
- for(const[t,x,z,r]of g.dec){const X=x+.5,Z=z+.5;
-  if(t=='fl'){add(cyl,mat('#3f8f3a'),X,.25,Z,.05,.5,.05);const hd=add(ico,mat(cols[r*5|0]),X,.55,Z,.28,.14,.28);FL.push({x:X,z:Z,p:10,m:hd})}
-  else{const H=5+r*4;add(cyl,mat('#5a3d22'),X,H/2,Z,.3,H,.3);add(cone,mat('#236b3b'),X,H*.6+1.8,Z,2.4,3.6,2.4);add(cone,mat('#1d5c34'),X,H*.8+1.8,Z,1.7,3.2,1.7)}}
- scene.add(dg)}
-function stepBeeOld(dt){const hv=Math.hypot(pos.x-.5,pos.z+23.5),t=performance.now()/1000;
- for(const f of FL){if(f.p<10)f.p=Math.min(10,f.p+dt*.15);if(Math.abs(f.x-pos.x)<1.3&&Math.abs(f.z-pos.z)<1.3&&pos.y<1.2&&BP<BS.cap&&f.p>0){const k=Math.min(f.p,BS.cap-BP,dt*(2+BS.bees*1.2));f.p-=k;BP+=k}f.m.scale.y=.14*(.4+.6*f.p/10)}
- if(hv<5&&BP>0){const c=Math.min(BP,8*dt);BP-=c;BS.honey+=c;BS.total+=c}
- while(BM.length<Math.min(25,BS.bees)){const m=new T.Mesh(new T.IcosahedronGeometry(.13,0),mat('#ffd400'));dg.add(m);BM.push(m)}
- BM.forEach((m,i)=>{const a=t*(1.2+i*.07)+i*2.1,rr=1.2+(i%4)*.35;m.position.set(pos.x+Math.cos(a)*rr,pos.y+1.7+Math.sin(t*3+i)*.25,pos.z+Math.sin(a)*rr)});
- const cr=$('#cr');if(cr)cr.textContent=' 🎒 '+(BP|0)+'/'+BS.cap+' · 🍯 '+(BS.honey|0)+' · 🐝 '+BS.bees+' · 💰 '+bal()+(hv<5?' · E – ul i sklep':'');
- const tp=document.querySelector('.tip');if(tp&&tp.dataset.b!=='1'){tp.dataset.b='1';tp.textContent='Chodź po kwiatach, żeby zbierać pyłek · w ulu pyłek zamienia się w miód · E – ul i sklep · WASD – ruch · Spacja – skok'}
- if(keys.e&&hv<5&&$('#ov').hidden){keys.e=false;openHive()}
- sv+=dt;if(sv>90){sv=0;saveProf()}}
-function openHiveOld(){const cb=()=>Math.round(10*Math.pow(1.45,BS.bees-1)),cg=()=>Math.round(BS.cap*1.5),cs=()=>40*(BS.spd+1);
- const r=()=>{$('#dlg').innerHTML=`<b>🐝 Ul – 🍯 ${BS.honey|0}</b><small>Miód zdobywasz, zanosząc pyłek do ula. Pszczoły zbierają pyłek szybciej.</small><div class="row" style="justify-content:space-between"><span>+1 pszczoła (${cb()})</span><button data-u="b">Kup</button></div><div class="row" style="justify-content:space-between"><span>Większy plecak +10 (${cg()})</span><button data-u="g">Kup</button></div><div class="row" style="justify-content:space-between"><span>Szybsze buty (${cs()})${BS.spd>=10?' MAX':''}</span><button data-u="s">Kup</button></div><button id="hx" class="ghost">Zamknij</button>`;
-  $('#hx').onclick=()=>$('#ov').hidden=true;
-  $('#dlg').onclick=e=>{const u=e.target.dataset.u;if(!u)return;const c=u=='b'?cb():u=='g'?cg():cs();if(BS.honey<c||(u=='s'&&BS.spd>=10))return;BS.honey-=c;if(u=='b')BS.bees++;if(u=='g')BS.cap+=10;if(u=='s')BS.spd++;saveProf();r()}};r();$('#ov').hidden=false}
-function trafHit(x,z,h){const c=Math.cos(h),s=Math.sin(h);for(const t of traffic)for(const lx of[-.9,0,.9])for(const lz of[-1.9,0,1.9]){const wx=x+lx*c+lz*s,wz=z-lx*s+lz*c;if(Math.abs(wx-t.x)<1&&Math.abs(wz-t.z)<2.1)return t}return null}
-function stepCar(dt){
- const up=keys.w||keys.arrowup,dn=keys.s||keys.arrowdown,st=(keys.a||keys.arrowleft?1:0)-(keys.d||keys.arrowright?1:0),mx=car.dmg>=100?8:CARS[CT].sp*(1+MOD.eng*.1),dw=Math.hypot(pos.x-WS.x,pos.z-WS.z),inZ=dw<9;
- if(keys.r&&inZ){car.dmg=0}
- if(up)car.v+=CARS[CT].ac*(1+MOD.eng*.1)*dt;if(dn)car.v-=(car.v>0?25*(1+MOD.brk*.2):10)*dt;if(keys[' '])car.v-=Math.sign(car.v)*Math.min(Math.abs(car.v),30*dt);
- car.v-=car.v*.4*dt;car.v=Math.max(-8,Math.min(mx,car.v));
- car.h+=st*CARS[CT].h*(1+MOD.grip*.1)*dt*Math.max(-1,Math.min(1,car.v/8));
- const fx=Math.sin(car.h),fz=Math.cos(car.h),s=car.v*dt,nx=pos.x+fx*s,nz=pos.z+fz*s;
- const tk=trafHit(nx,nz,car.h);if(!carHit(nx,nz,car.h)&&!tk){pos.x=nx;pos.z=nz}else{if(tk){tk.stun=2;tk.m.scale.z=Math.max(.7,tk.m.scale.z-.08)}const imp=Math.abs(car.v)+(tk?tk.sp*.6:0);if(imp>2){car.dmg=Math.min(100,car.dmg+imp*1.3);shake=Math.min(1,imp/20);boom(pos.x+fx*1.8*Math.sign(car.v),pos.z+fz*1.8*Math.sign(car.v),imp)}car.v=-car.v*.25}
- pos.x=Math.max(-LIM,Math.min(LIM,pos.x));pos.z=Math.max(-LIM,Math.min(LIM,pos.z));pos.y=0;face=car.h;
- me.position.set(pos.x,0,pos.z);me.rotation.y=car.h;me.rotation.z=car.dmg>=100?.18:0;me.scale.z=1-car.dmg*.0022;
- if(me.inner){me.inner.rotation.z=-st*Math.min(1,Math.abs(car.v)/20)*.06;me.inner.rotation.x=(up?-.02:0)+(dn&&car.v>3?.04:0)}
- sndUpd(car.v);if(keys.m){keys.m=false;mute=!mute}if(keys.e&&inZ&&Math.abs(car.v)<3&&$('#ov').hidden){keys.e=false;openWs()}for(const w of wmg)w.rotation.z+=dt*.8;
- if(!pd)yaw*=.94;const a=car.h+yaw,bx=Math.sin(a),bz=Math.cos(a);cam.position.set(pos.x-bx*9+(Math.random()-.5)*shake,3.5+(pitch-.6)*8+(Math.random()-.5)*shake*.6,pos.z-bz*9);cam.lookAt(pos.x+fx*3,1.2,pos.z+fz*3);cam.fov=60+Math.abs(car.v)*.7;cam.updateProjectionMatrix();shake*=.9;
- if(car.dmg>50&&Math.random()<dt*18){const m=new T.Mesh(BG,mat(PZ.includes('smoke')?'hsl('+((Math.random()*6|0)*60)+',90%,55%)':(car.dmg>90&&Math.random()<.4?'#ff7a1a':'#4a4a4a')));m.scale.setScalar(.3);m.position.set(pos.x+fx*1.5+(Math.random()-.5)*.6,1,pos.z+fz*1.5+(Math.random()-.5)*.6);scene.add(m);deb.push({m,vx:0,vy:1.5,vz:0,t:.9,gr:-1,s:1})}
- for(let i=deb.length-1;i>=0;i--){const d=deb[i];d.t-=dt;d.vy-=(d.gr===undefined?20:d.gr)*dt;if(d.s)d.m.scale.multiplyScalar(1+dt*1.6);d.m.position.x+=d.vx*dt;d.m.position.y=Math.max(.1,d.m.position.y+d.vy*dt);d.m.position.z+=d.vz*dt;if(d.m.position.y<=.1){d.vx*=.9;d.vz*=.9;d.vy=0}if(d.t<=0){scene.remove(d.m);deb.splice(i,1)}}
- const cr=$('#cr');if(cr)cr.textContent=' 🚗 '+(Math.abs(car.v*3.6)|0)+' km/h · uszkodzenia '+(car.dmg|0)+'% · 💰 '+bal()+' · '+(inZ?'🔧 E – warsztat, R – naprawa':'📍 warsztat '+(dw|0)+' m')+(car.dmg>=100?' · ROZBITY':'');
- for(const t of traffic){const ah=(pos.z-t.z)*t.dir;if(t.stun>0)t.stun-=dt;else if(!(Math.abs(pos.x-t.x)<2.2&&ah>0&&ah<5.5)){t.z+=t.dir*t.sp*dt;if(t.z>165)t.z=-165;if(t.z<-165)t.z=165}t.m.position.z=t.z}
- net(dt)}
-function crash(M){M=M||'pl';if(M!='pl')return crash2(M);const B=[];let s=7;const rn=()=>(s=s*16807%2147483647)/2147483647;
- const box=(x0,y0,z0,w,h,d,c)=>{for(let x=0;x<w;x++)for(let y=0;y<h;y++)for(let z=0;z<d;z++)B.push([x0+x,y0+y,z0+z,c])};
- const house=(x0,z0,w,c)=>{for(let x=0;x<6;x++)for(let z=0;z<6;z++){const e=x==0||z==0||x==5||z==5;for(let y=0;y<3;y++)if(e&&!(z==0&&(x==2||x==3)&&y<2))B.push([x0+x,y,z0+z,w])}box(x0,3,z0,6,1,6,c)};
- const hc=['#b5442e','#8a3b2a','#3d5a80','#6b705c'],wc=['#f1e9d2','#e8d9b5','#d9dfe3','#f4d6c0'];
- for(let i=0;i<8;i++)house(14+(i%4)*14,i<4?-26:16,wc[i%4],hc[(i+1)%4]);
- for(let z=-160;z<=160;z+=8)if(Math.abs(z)>6)for(const x of[-6,5])B.push([x,0,z,(z/8&1)?'#e2231a':'#f5f5f5']);
- const D=[],free=(x,z)=>!(Math.abs(x)<10||Math.abs(z)<10||(x>8&&x<72&&z>-34&&z<28));
- for(let n=0,t=0;t<80&&n<1500;n++){const x=Math.round(-170+rn()*340),z=Math.round(-170+rn()*340);if(!free(x,z))continue;t++;B.push([x,0,z,'#6b4a2b'],[x,1,z,'#6b4a2b']);D.push([rn()<.72?'pine':'oak',x,z,rn()])}
- for(let n=0,t=0;t<50&&n<900;n++){const x=Math.round(-170+rn()*340),z=Math.round(-170+rn()*340);if(free(x,z)){t++;D.push(['bush',x,z,rn()])}}
- for(let n=0,t=0;t<16&&n<500;n++){const x=Math.round(-120+rn()*240),z=Math.round(-120+rn()*240);if(free(x,z)){t++;B.push([x,0,z,'#8c9096']);D.push(['rock',x,z,0])}}
- for(const[x,z]of[[18,-14],[24,-14],[40,28],[46,28]])box(x,0,z,2,2,2,'#d9b44a');
- for(let z=-144;z<=144;z+=32)if(Math.abs(z)>8)for(const x of[-8,7]){box(x,0,z,1,4,1,'#6b7078');B.push([x,4,z,'#fff3b0'])}
- for(let z=-140;z<=140;z+=40)if(Math.abs(z)>10){box(-12,0,z,1,7,1,'#5a3d22');B.push([-13,6,z,'#5a3d22'],[-11,6,z,'#5a3d22'])}
- box(-2,0,-45,4,1,2,'#c8913a');box(-1,1,-45,2,1,2,'#d9a24a');
- for(const x of[-4,-1,2])box(x,0,-80,2,1,1,'#bbbbbb');
- box(-6,0,-110,12,3,2,'#9aa0a6');
- box(7,0,25,2,1,4,'#2a7de1');box(7,1,26,2,1,2,'#1a4f96');box(-9,0,-20,2,1,4,'#2fb344');box(-9,1,-19,2,1,2,'#1f7a30');
- wshop(B);return{id:'crash-pl',name:'Car Crash Simulator',author:'MójRoblox',car:true,blocks:B,dec:D}}
-function stepPlay(dt){if(CARG)return stepCar(dt);
- if(keys.q||keys.arrowleft)yaw+=1.8*dt;if(keys.e||keys.arrowright)yaw-=1.8*dt;
- const f=(keys.w||keys.arrowup?1:0)-(keys.s||keys.arrowdown?1:0),s=(keys.d?1:0)-(keys.a?1:0);
- const sn=Math.sin(yaw),cs=Math.cos(yaw);let dx=-sn*f+cs*s,dz=-cs*f-sn*s;const l=Math.hypot(dx,dz);
- if(l>0){const v=(keys.shift?8:5)*(1+BS.spd*.06)*dt;dx=dx/l*v;dz=dz/l*v;face=Math.atan2(dx,dz);
-  if(!hit(pos.x+dx,pos.y,pos.z))pos.x+=dx;if(!hit(pos.x,pos.y,pos.z+dz))pos.z+=dz;
-  pos.x=Math.max(-LIM,Math.min(LIM,pos.x));pos.z=Math.max(-LIM,Math.min(LIM,pos.z))}
- if(keys.r){pos.set(.5,25,.5);vel=0}if(keys[' ']&&ground_){vel=9;ground_=false}
- vel-=25*dt;const ny=pos.y+vel*dt;
- if(vel<=0){const r=.28;let land=false;for(const a of[-r,r])for(const b of[-r,r])if(solid(pos.x+a,ny,pos.z+b))land=true;
-  if(land){pos.y=Math.floor(ny)+1;vel=0;ground_=true}else{pos.y=ny;ground_=false}}
- else{if(solid(pos.x,ny+1.8,pos.z))vel=0;else pos.y=ny;ground_=false}
- if(pos.y<=0){pos.y=0;vel=0;ground_=true}
- me.position.copy(pos);me.rotation.y=face;
- cam.position.set(pos.x+sn*Math.cos(pitch)*7,pos.y+1.5+Math.sin(pitch)*7,pos.z+cs*Math.cos(pitch)*7);cam.lookAt(pos.x,pos.y+1.2,pos.z);
- if(BEEG)stepBee(dt);net(dt)}
-function net(dt){const now=performance.now();sendT+=dt;
- if(sendT>.125&&ch){sendT=0;ch.postMessage({id:pid,n:user,x:pos.x,y:pos.y,z:pos.z,r:face,a:{...AV,pz:PZ,b:CARG?(MOD.col||AV.b):AV.b},c:CARG?1:0})}
- for(const id in others)if(now-others[id].t>2000)drop(id);
- const pl=$('#pl');if(pl)pl.textContent='Serwer '+srv+' · online: '+[user,...Object.values(others).map(o=>o.n)].join(', ')}
+  <div class="row"><h2 style="margin:0;flex:1">Filmy <span id="count" class="muted"></span></h2>
+    <select id="sort"><option value="new">Najnowsze</option><option value="old">Najstarsze</option><option value="az">Tytuł A–Z</option></select>
+    <select id="catFilter"><option value="">Wszystkie kategorie</option></select></div>
+  <div id="videos"></div>
+</main>
 
-/* ---- pętla ---- */
-let last=performance.now();
-function loop(){requestAnimationFrame(loop);const n=performance.now(),dt=Math.min(.05,(n-last)/1000);last=n;
- if(mode==='studio'){const sp=12*dt,sn=Math.sin(yaw),cs=Math.cos(yaw);
-  if(keys.w){tgt.x-=sn*sp;tgt.z-=cs*sp}if(keys.s){tgt.x+=sn*sp;tgt.z+=cs*sp}
-  if(keys.a){tgt.x-=cs*sp;tgt.z+=sn*sp}if(keys.d){tgt.x+=cs*sp;tgt.z-=sn*sp}
-  cam.position.set(tgt.x+sn*Math.cos(pitch)*dist,tgt.y+Math.sin(pitch)*dist,tgt.z+cs*Math.cos(pitch)*dist);cam.lookAt(tgt)}
- else if(mode==='play')stepPlay(dt);
- if(mode){const c=mode==='play'?pos:tgt;sun.target.position.copy(c);sun.position.set(c.x+30,50,c.z+20);cl.position.x=Math.sin(n/20000)*40;R.render(scene,cam)}}
+<script type="module">
+  import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
-/* ---- start ---- */
-(async()=>{if(CLOUD){const{data}=await SB.auth.getSession();if(data.session){user=data.session.user.user_metadata.nick;home()}else show('auth');return}
- const sess=ls.get('rb_session','');if(sess){user=sess;home()}else show('auth')})();
+  // Wklej swoje Project URL i publishable key między cudzysłowy:
+  const SUPABASE_URL = "https://wipqyjrnwbsnexspiqfc.supabase.co";
+  const SUPABASE_KEY = "sb_publishable_xdE4hwM_E1cpn6aS8YlSPg_87lW1u_W";
+  const db = createClient(SUPABASE_URL, SUPABASE_KEY);
+
+  const $ = id => document.getElementById(id);
+  let user = null;
+  let allVideos = [];
+  let names = {};
+  let isAdmin = false;
+  let liveRows = [];
+  let rtc = null;
+  const CATS = ["Muzyka", "Gry", "Edukacja", "Rozrywka", "Sport", "Vlogi", "Inne"];
+  CATS.forEach(c => {
+    $("category").add(new Option(c, c));
+    $("catFilter").add(new Option(c, c));
+  });
+  $("category").value = "Inne";
+  const myId = crypto.randomUUID();
+  const ICE = { iceServers: [{ urls: "stun:stun.l.google.com:19302" }] };
+
+  const norm = t => String(t || "").toLowerCase().replace(/ł/g, "l").normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  const hit = (fields, q) => {
+    const hay = norm(fields.join(" "));
+    return norm(q).split(/\s+/).filter(Boolean).every(w => hay.includes(w));
+  };
+  function say(text) { $("status").textContent = text; }
+  function esc(value="") {
+    return String(value).replace(/[&<>"']/g, c =>
+      ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" })[c]);
+  }
+
+  async function load() {
+    const { data: { user: current }, error } = await db.auth.getUser();
+    if (error) say(error.message);
+    user = current;
+    $("who").textContent = user ? (user.is_anonymous ? "Gość" : user.email) : "Niezalogowany";
+    $("logout").hidden = !user || user.is_anonymous;
+    $("guest").textContent = user?.is_anonymous ? "Wyjdź z gościa" : "Gość";
+    $("auth").hidden = !!user;
+    $("channel").hidden = !user;
+    $("upload").hidden = !user;
+    $("goLive").hidden = !user;
+    isAdmin = false;
+    if (user) {
+      const { data: adm } = await db.from("admins").select("user_id").eq("user_id", user.id).maybeSingle();
+      isAdmin = !!adm;
+    }
+    $("mod").hidden = !isAdmin;
+
+    if (user) {
+      if (!rtc?.host) await db.from("live_streams").update({ is_live:false }).eq("user_id", user.id).eq("is_live", true);
+      const { data: ch } = await db.from("channels").select("name").eq("id", user.id).maybeSingle();
+      $("channelName").value = ch?.name || "";
+    }
+    await loadVideos();
+    await loadLive();
+  }
+
+  async function loadVideos() {
+    const { data, error } = await db.from("videos")
+      .select("id,user_id,title,description,storage_path,category,status,created_at")
+      .order("created_at", { ascending: false });
+    if (error) { say("Błąd pobierania filmów: " + error.message); return; }
+    allVideos = data || [];
+    await loadNames();
+    await drawVideos();
+    await renderMod();
+  }
+
+  async function drawVideos() {
+    const cat = $("catFilter").value;
+    const list = allVideos.filter(v =>
+      (v.status !== "pending" || v.user_id === user?.id) &&
+      hit([v.title, v.description, v.category || "Inne", names[v.user_id]], $("filter").value) &&
+      (!cat || (v.category || "Inne") === cat));
+    const sort = $("sort").value;
+    list.sort(sort === "old" ? (a, b) => a.created_at.localeCompare(b.created_at)
+      : sort === "az" ? (a, b) => a.title.localeCompare(b.title, "pl")
+      : (a, b) => b.created_at.localeCompare(a.created_at));
+    $("count").textContent = "(" + list.length + ")";
+    if (!list.length) { $("videos").innerHTML = "<p>" + (allVideos.length ? "Brak wyników dla tego wyszukiwania." : "Nie ma jeszcze filmów.") + "</p>"; return; }
+
+    const { data: cs } = await db.from("comments").select("id,video_id,user_id,body,created_at").order("created_at");
+    const byVideo = {};
+    (cs || []).forEach(c => (byVideo[c.video_id] ||= []).push(c));
+    const cards = await Promise.all(list.map(async v => {
+      const { data: file } = db.storage.from("videos").getPublicUrl(v.storage_path);
+      const { count: likes } = await db.from("reactions").select("*", { count:"exact", head:true })
+        .eq("video_id", v.id).eq("reaction", 1);
+      const { count: dislikes } = await db.from("reactions").select("*", { count:"exact", head:true })
+        .eq("video_id", v.id).eq("reaction", -1);
+      const { data: mine } = user
+        ? await db.from("reactions").select("reaction").eq("video_id", v.id).eq("user_id", user.id).maybeSingle()
+        : { data:null };
+      const { count: subscribed } = user
+        ? await db.from("subscriptions").select("*", { count:"exact", head:true })
+            .eq("subscriber_id", user.id).eq("channel_id", v.user_id)
+        : { count:0 };
+      return `<article class="video">
+        <video controls preload="metadata" src="${esc(file.publicUrl)}"></video>
+        <div>
+          <h3>${esc(v.title)}${v.status === "pending" ? " <small>⏳ czeka na zatwierdzenie</small>" : ""}</h3>
+          <p class="muted">Kanał: ${esc(names[v.user_id] || "Kanał")} · ${new Date(v.created_at).toLocaleDateString("pl-PL")} · 🏷️ ${esc(v.category || "Inne")}</p>
+          <button data-react="${v.id}" data-value="1">👍 ${likes || 0}${mine?.reaction === 1 ? " ✓" : ""}</button>
+          <button data-react="${v.id}" data-value="-1">👎 ${dislikes || 0}${mine?.reaction === -1 ? " ✓" : ""}</button>
+          ${user && user.id !== v.user_id ? `<button data-sub="${v.user_id}">${subscribed ? "Subskrybujesz ✓" : "Subskrybuj kanał"}</button>` : ""}
+          ${user && user.id !== v.user_id ? `<button data-report-v="${v.id}">🚩 Zgłoś</button>` : ""}
+          ${(user?.id === v.user_id || isAdmin) ? `<button class="danger" data-delete="${v.id}" data-path="${esc(v.storage_path)}">Usuń film</button>` : ""}
+        </div>
+        <div class="comments">
+          ${(byVideo[v.id] || []).map(c => `<p><b>${esc(names[c.user_id] || "Użytkownik")}</b>: ${esc(c.body)}
+            ${(user?.id === c.user_id || isAdmin) ? `<button class="x" data-cdel="${c.id}" title="Usuń">✕</button>` : ""}
+            ${user && user.id !== c.user_id ? `<button class="x" data-report-c="${c.id}" title="Zgłoś">🚩</button>` : ""}</p>`).join("")}
+          ${user ? `<div class="row"><input id="cm-${v.id}" placeholder="Dodaj komentarz" maxlength="500"><button data-comment="${v.id}">Wyślij</button></div>`
+                 : `<p class="muted">Zaloguj się, aby komentować.</p>`}
+        </div>
+      </article>`;
+    }));
+    $("videos").innerHTML = cards.join("");
+
+    document.querySelectorAll("[data-react]").forEach(b => b.onclick = () => react(b.dataset.react, Number(b.dataset.value)));
+    document.querySelectorAll("[data-sub]").forEach(b => b.onclick = () => subscribe(b.dataset.sub));
+    document.querySelectorAll("[data-comment]").forEach(b => b.onclick = () => addComment(b.dataset.comment));
+    document.querySelectorAll("[data-cdel]").forEach(b => b.onclick = () => delComment(b.dataset.cdel));
+    document.querySelectorAll("[data-report-v]").forEach(b => b.onclick = () => report("video", b.dataset.reportV));
+    document.querySelectorAll("[data-report-c]").forEach(b => b.onclick = () => report("comment", b.dataset.reportC));
+    document.querySelectorAll("[data-delete]").forEach(b => b.onclick = () => removeVideo(b.dataset.delete, b.dataset.path));
+  }
+
+  $("signup").onclick = async () => {
+    const { error } = await db.auth.signUp({ email:$("email").value, password:$("password").value });
+    say(error ? error.message : "Sprawdź pocztę i potwierdź konto, jeśli Supabase tego wymaga.");
+    await load();
+  };
+
+  $("login").onclick = async () => {
+    const { error } = await db.auth.signInWithPassword({ email:$("email").value, password:$("password").value });
+    say(error ? error.message : "Zalogowano.");
+    await load();
+  };
+
+  $("guest").onclick = async () => {
+    if (user && !user.is_anonymous) return alert("Wyloguj się z konta, aby wejść jako gość.");
+    if (user?.is_anonymous) {
+      if (!confirm("Wyjść z trybu gościa? Stracisz możliwość usuwania filmów i komentarzy dodanych jako gość.")) return;
+      await db.auth.signOut();
+      await load();
+      return say("Wyszedłeś z trybu gościa.");
+    }
+    const { error } = await db.auth.signInAnonymously();
+    say(error ? "Tryb gościa niedostępny: " + error.message + " (włącz „Allow anonymous sign-ins” w Supabase → Authentication → Sign In / Providers)" : "Jesteś gościem – możesz dodawać filmy, komentować i nadawać.");
+    await load();
+  };
+
+  $("logout").onclick = async () => { await db.auth.signOut(); await load(); say("Wylogowano."); };
+
+  $("saveChannel").onclick = async () => {
+    if (!user) return;
+    const name = $("channelName").value.trim();
+    if (!name) return say("Wpisz nazwę kanału.");
+    const { error } = await db.from("channels").upsert({ id:user.id, name, description:"" });
+    say(error ? error.message : "Nazwa kanału zapisana.");
+    await loadVideos();
+  };
+
+  $("uploadButton").onclick = async () => {
+    if (!user) return say("Najpierw się zaloguj.");
+    const file = $("videoFile").files[0];
+    const title = $("title").value.trim();
+    if (!file || !title) return say("Wpisz tytuł i wybierz plik wideo.");
+    const path = `${user.id}/${crypto.randomUUID()}-${file.name.replace(/[^a-zA-Z0-9._-]/g, "_")}`;
+    say("Wysyłanie filmu…");
+    const { error: uploadError } = await db.storage.from("videos").upload(path, file);
+    if (uploadError) return say("Upload nieudany: " + uploadError.message);
+    const { error } = await db.from("videos").insert({
+      user_id:user.id, title, description:"", storage_path:path, category:$("category").value
+    });
+    if (error) return say("Plik wysłano, ale zapis filmu nie powiódł się: " + error.message);
+    $("title").value = "";
+    $("videoFile").value = "";
+    say(user.is_anonymous ? "Film wysłany – pojawi się po zatwierdzeniu przez moderatora." : "Film opublikowany.");
+    await loadVideos();
+  };
+
+  async function react(videoId, value) {
+    if (!user) return say("Zaloguj się, aby oceniać filmy.");
+    const { data: old } = await db.from("reactions").select("reaction")
+      .eq("user_id", user.id).eq("video_id", videoId).maybeSingle();
+    const result = old?.reaction === value
+      ? await db.from("reactions").delete().eq("user_id", user.id).eq("video_id", videoId)
+      : await db.from("reactions").upsert({ user_id:user.id, video_id:videoId, reaction:value });
+    if (result.error) say(result.error.message);
+    await drawVideos();
+  }
+
+  async function subscribe(channelId) {
+    if (!user) return say("Zaloguj się, aby subskrybować.");
+    const { data: old } = await db.from("subscriptions").select("channel_id")
+      .eq("subscriber_id", user.id).eq("channel_id", channelId).maybeSingle();
+    const result = old
+      ? await db.from("subscriptions").delete().eq("subscriber_id", user.id).eq("channel_id", channelId)
+      : await db.from("subscriptions").insert({ subscriber_id:user.id, channel_id:channelId });
+    if (result.error) say(result.error.message);
+    await drawVideos();
+  }
+
+  async function removeVideo(id, path) {
+    if (!confirm("Usunąć ten film?")) return false;
+    const { error } = await db.from("videos").delete().eq("id", id);
+    if (error) return say(error.message);
+    await db.storage.from("videos").remove([path]);
+    say("Film usunięty.");
+    await loadVideos();
+    return true;
+  }
+
+
+  // ---------- Pomocnicze ----------
+  async function loadNames() {
+    const { data } = await db.from("channels").select("id,name");
+    names = Object.fromEntries((data || []).map(c => [c.id, c.name]));
+  }
+  const myName = () => names[user.id] || (user.is_anonymous ? "Gość-" + user.id.slice(0, 4) : user.email.split("@")[0]);
+
+  // ---------- Moderacja ----------
+  async function report(type, id) {
+    if (!user) return say("Zaloguj się lub wejdź jako gość, aby zgłaszać.");
+    const reason = prompt("Powód zgłoszenia (np. spam, obraźliwe treści):");
+    if (reason === null) return;
+    const { error } = await db.from("reports").insert({ target_type:type, target_id:id, reason:reason.trim().slice(0, 300), user_id:user.id });
+    say(error ? error.message : "Dziękujemy – zgłoszenie trafiło do moderatora.");
+  }
+
+  async function renderMod() {
+    if (!isAdmin) return;
+    const pend = allVideos.filter(v => v.status === "pending");
+    const { data: reps } = await db.from("reports").select("id,target_type,target_id,reason,created_at").order("created_at", { ascending:false });
+    const { data: cms } = await db.from("comments").select("id,body");
+    const cm = Object.fromEntries((cms || []).map(c => [c.id, c]));
+    const vm = Object.fromEntries(allVideos.map(v => [v.id, v]));
+
+    const pv = pend.map(v => {
+      const { data: f } = db.storage.from("videos").getPublicUrl(v.storage_path);
+      return `<div class="video"><video controls preload="metadata" src="${esc(f.publicUrl)}"></video>
+        <div><b>${esc(v.title)}</b>
+        <p class="muted">${esc(names[v.user_id] || "Gość")} · ${esc(v.category || "Inne")}</p>
+        <button data-approve="${v.id}">✅ Zatwierdź</button>
+        <button class="danger" data-mdel="${v.id}" data-path="${esc(v.storage_path)}">Usuń</button></div></div>`;
+    }).join("");
+
+    const rr = (reps || []).map(r => {
+      const t = r.target_type === "video" ? vm[r.target_id] : cm[r.target_id];
+      const label = r.target_type === "video" ? "Film: " + (t?.title ?? "(usunięty)") : "Komentarz: " + (t?.body ?? "(usunięty)");
+      return `<p>🚩 <b>${esc(label)}</b> — ${esc(r.reason || "bez powodu")}
+        ${t ? `<button class="danger" data-rdel="${r.id}">Usuń ${r.target_type === "video" ? "film" : "komentarz"}</button>` : ""}
+        <button data-rno="${r.id}">Odrzuć zgłoszenie</button></p>`;
+    }).join("");
+
+    $("modList").innerHTML =
+      `<h3>Filmy do zatwierdzenia (${pend.length})</h3>${pv || '<p class="muted">Brak.</p>'}
+       <h3>Zgłoszenia (${(reps || []).length})</h3>${rr || '<p class="muted">Brak.</p>'}`;
+
+    const clearReports = (type, id) => db.from("reports").delete().eq("target_type", type).eq("target_id", id);
+    document.querySelectorAll("[data-approve]").forEach(b => b.onclick = async () => {
+      const { error } = await db.from("videos").update({ status:"approved" }).eq("id", b.dataset.approve);
+      say(error ? error.message : "Film zatwierdzony.");
+      await loadVideos();
+    });
+    document.querySelectorAll("[data-mdel]").forEach(b => b.onclick = async () => {
+      if (await removeVideo(b.dataset.mdel, b.dataset.path)) await clearReports("video", b.dataset.mdel);
+      await renderMod();
+    });
+    document.querySelectorAll("[data-rdel]").forEach(b => b.onclick = async () => {
+      const r = reps.find(x => x.id === b.dataset.rdel);
+      const ok = r.target_type === "video" ? await removeVideo(r.target_id, vm[r.target_id].storage_path) : await delComment(r.target_id);
+      if (ok) await clearReports(r.target_type, r.target_id);
+      await renderMod();
+    });
+    document.querySelectorAll("[data-rno]").forEach(b => b.onclick = async () => {
+      await db.from("reports").delete().eq("id", b.dataset.rno);
+      await renderMod();
+    });
+  }
+
+  // ---------- Komentarze ----------
+  async function addComment(videoId) {
+    const input = $("cm-" + videoId);
+    const body = input.value.trim();
+    if (!user) return say("Zaloguj się, aby komentować.");
+    if (!body) return;
+    const { error } = await db.from("comments").insert({ video_id:videoId, user_id:user.id, body });
+    if (error) return say(error.message);
+    await drawVideos();
+  }
+  async function delComment(id) {
+    const { error } = await db.from("comments").delete().eq("id", id);
+    if (error) say(error.message);
+    await drawVideos();
+    return !error;
+  }
+
+  // ---------- Transmisje na żywo (WebRTC, sygnalizacja przez Supabase Realtime) ----------
+  async function loadLive() {
+    const since = new Date(Date.now() - 12 * 36e5).toISOString();
+    const { data } = await db.from("live_streams").select("id,user_id,title")
+      .eq("is_live", true).gte("created_at", since).order("created_at", { ascending:false });
+    await loadNames();
+    liveRows = data || [];
+    const shown = liveRows.filter(s => hit([s.title, names[s.user_id]], $("filter").value));
+    $("liveList").innerHTML = shown.length
+      ? shown.map(s => `<div class="row"><span>🔴 <b>${esc(s.title)}</b> · ${esc(names[s.user_id] || "Kanał")}</span>
+          ${rtc?.id === s.id ? "" : `<button data-watch="${s.id}">Oglądaj</button>`}</div>`).join("")
+      : '<p class="muted">Nikt nie nadaje teraz.</p>';
+    document.querySelectorAll("[data-watch]").forEach(b => b.onclick = () => {
+      const row = liveRows.find(x => x.id === b.dataset.watch);
+      if (row) openRoom(row, false, null);
+    });
+  }
+
+  async function addIce(pc, c) {
+    if (!pc) return;
+    if (pc.remoteDescription) { try { await pc.addIceCandidate(c); } catch {} }
+    else (pc._q ||= []).push(c);
+  }
+  async function flushIce(pc) {
+    for (const c of pc._q || []) { try { await pc.addIceCandidate(c); } catch {} }
+    pc._q = [];
+  }
+
+  async function startLive(screen) {
+    if (!user) return say("Zaloguj się, aby nadawać.");
+    if (!navigator.mediaDevices) return say("Ta przeglądarka nie obsługuje transmisji (wymagane HTTPS).");
+    let local;
+    try {
+      local = screen
+        ? await navigator.mediaDevices.getDisplayMedia({ video:true, audio:false })
+        : await navigator.mediaDevices.getUserMedia({ video:true, audio:false });
+      if ($("mic").checked) {
+        const m = await navigator.mediaDevices.getUserMedia({ audio:true });
+        m.getAudioTracks().forEach(t => local.addTrack(t));
+      }
+    } catch (e) {
+      local?.getTracks().forEach(t => t.stop());
+      return say("Brak dostępu do kamery/ekranu/mikrofonu: " + e.message);
+    }
+    const title = $("liveTitle").value.trim() || "Transmisja na żywo";
+    const { data, error } = await db.from("live_streams").insert({ user_id:user.id, title, is_live:true }).select().single();
+    if (error) { local.getTracks().forEach(t => t.stop()); return say(error.message); }
+    local.getVideoTracks()[0].onended = leaveRoom;
+    await openRoom(data, true, local);
+    say("Jesteś na żywo.");
+    await loadLive();
+  }
+
+  async function openRoom(row, host, local) {
+    await leaveRoom();
+    rtc = { id:row.id, host, local, pcs:new Map() };
+    const r = rtc;
+    $("livePlayer").hidden = false;
+    $("liveTitleView").textContent = (host ? "Nadajesz: " : "") + row.title;
+    $("chatLog").innerHTML = "";
+    const video = $("liveVideo");
+    video.muted = host;
+    video.srcObject = host ? local : null;
+    const mt = $("micToggle"), at = host ? local.getAudioTracks()[0] : null;
+    mt.hidden = !host;
+    if (host) {
+      const paint = () => mt.textContent = at ? (at.enabled ? "🎤 Mikrofon włączony" : "🔇 Mikrofon wyciszony") : "🔇 Bez mikrofonu";
+      paint();
+      mt.disabled = !at;
+      mt.onclick = () => { at.enabled = !at.enabled; paint(); };
+    }
+
+    // czat
+    const { data: old } = await db.from("live_messages").select("author,body")
+      .eq("stream_id", row.id).order("created_at", { ascending:false }).limit(50);
+    (old || []).reverse().forEach(addMsg);
+    r.chat = db.channel("chat-" + row.id)
+      .on("postgres_changes", { event:"INSERT", schema:"public", table:"live_messages", filter:"stream_id=eq." + row.id },
+        p => addMsg(p.new))
+      .subscribe();
+
+    // sygnalizacja WebRTC
+    const ch = r.ch = db.channel("live-" + row.id);
+    const send = (event, payload) => ch.send({ type:"broadcast", event, payload });
+    if (host) {
+      ch.on("broadcast", { event:"join" }, async ({ payload }) => {
+        const pc = new RTCPeerConnection(ICE);
+        r.pcs.set(payload.vid, pc);
+        local.getTracks().forEach(t => pc.addTrack(t, local));
+        pc.onicecandidate = e => e.candidate && send("ice", { to:payload.vid, from:"host", candidate:e.candidate });
+        await pc.setLocalDescription(await pc.createOffer());
+        send("offer", { to:payload.vid, sdp:pc.localDescription });
+      });
+      ch.on("broadcast", { event:"answer" }, async ({ payload }) => {
+        const pc = r.pcs.get(payload.from);
+        if (!pc) return;
+        await pc.setRemoteDescription(payload.sdp);
+        await flushIce(pc);
+      });
+      ch.on("broadcast", { event:"ice" }, ({ payload }) => {
+        if (payload.to === "host") addIce(r.pcs.get(payload.from), payload.candidate);
+      });
+    } else {
+      ch.on("broadcast", { event:"offer" }, async ({ payload }) => {
+        if (payload.to !== myId) return;
+        const pc = r.pc = new RTCPeerConnection(ICE);
+        pc.ontrack = e => { video.srcObject = e.streams[0]; };
+        pc.onicecandidate = e => e.candidate && send("ice", { to:"host", from:myId, candidate:e.candidate });
+        await pc.setRemoteDescription(payload.sdp);
+        await flushIce(pc);
+        await pc.setLocalDescription(await pc.createAnswer());
+        send("answer", { from:myId, sdp:pc.localDescription });
+      });
+      ch.on("broadcast", { event:"ice" }, ({ payload }) => {
+        if (payload.to === myId) addIce(r.pc, payload.candidate);
+      });
+    }
+    ch.subscribe(status => {
+      if (status === "SUBSCRIBED" && !host) {
+        send("join", { vid:myId });
+        setTimeout(() => { if (rtc === r && !video.srcObject) say("Brak sygnału – nadawca może być offline albo sieć blokuje połączenie."); }, 12000);
+      }
+    });
+  }
+
+  async function leaveRoom() {
+    if (!rtc) return;
+    const r = rtc;
+    rtc = null;
+    r.pcs.forEach(p => p.close());
+    r.pc?.close();
+    r.local?.getTracks().forEach(t => t.stop());
+    $("liveVideo").srcObject = null;
+    $("livePlayer").hidden = true;
+    if (r.ch) await db.removeChannel(r.ch);
+    if (r.chat) await db.removeChannel(r.chat);
+    if (r.host) await db.from("live_streams").update({ is_live:false }).eq("id", r.id);
+    await loadLive();
+  }
+
+  function addMsg(m) {
+    const log = $("chatLog");
+    log.insertAdjacentHTML("beforeend", `<div><b>${esc(m.author || "Widz")}</b>: ${esc(m.body)}</div>`);
+    log.scrollTop = log.scrollHeight;
+  }
+  async function sendChat() {
+    if (!user) return say("Zaloguj się, aby pisać na czacie.");
+    if (!rtc) return;
+    const body = $("chatInput").value.trim();
+    if (!body) return;
+    $("chatInput").value = "";
+    const { error } = await db.from("live_messages").insert({ stream_id:rtc.id, user_id:user.id, author:myName(), body });
+    if (error) say(error.message);
+  }
+
+  $("startCam").onclick = () => startLive(false);
+  $("startScreen").onclick = () => startLive(true);
+  $("leaveLive").onclick = leaveRoom;
+  $("chatSend").onclick = sendChat;
+  $("chatInput").onkeydown = e => { if (e.key === "Enter") sendChat(); };
+  window.addEventListener("pagehide", () => { if (rtc?.host) leaveRoom(); });
+  setInterval(() => { if (!document.hidden) loadLive(); }, 20000);
+
+  let tm;
+  $("filter").oninput = () => { clearTimeout(tm); tm = setTimeout(() => { drawVideos(); loadLive(); }, 250); };
+  $("sort").onchange = drawVideos;
+  $("catFilter").onchange = drawVideos;
+  db.auth.onAuthStateChange(() => load());
+  await load();
 </script>
-</body></html>
+</body>
+</html>
